@@ -3,6 +3,8 @@ import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from release import check_portfolio as release_gate
+from release.check_portfolio import VERCEL_HOBBY_WEB_PRODUCTS as REVIEWED_VERCEL_HOBBY_WEB_PRODUCTS
 from release.check_portfolio import (APPROVED_SOURCE_JOBS, APPROVED_SOURCE_WORKFLOWS,
                                      SOURCE_REPOSITORIES, has_source_bound_evidence, valid_production_web_url,
                                      validate, verify_source_runs)
@@ -28,6 +30,11 @@ class PortfolioGateTests(unittest.TestCase):
         self.job_policy.start()
         self.addCleanup(self.workflow_policy.stop)
         self.addCleanup(self.job_policy.stop)
+        # Keep legacy synthetic GO fixtures focused on their own gate.
+        # A separate regression below exercises the real, fail-closed plan.
+        self.hobby_policy = patch.object(release_gate, "VERCEL_HOBBY_WEB_PRODUCTS", frozenset())
+        self.hobby_policy.start()
+        self.addCleanup(self.hobby_policy.stop)
 
     def successful_jobs(self, _repository, _run_id, _attempt):
         return {"total_count": 1, "jobs": [
@@ -47,6 +54,36 @@ class PortfolioGateTests(unittest.TestCase):
         repository = repositories[product]
         base = f"https://github.com/DruHustle/{repository}"
         return [f"{base}/commit/{sha}", f"{base}/actions/runs/123"]
+
+    def test_verified_hobby_plan_blocks_commercial_web_release_even_with_other_evidence(self):
+        self.assertEqual(set(release_gate.VERCEL_HOBBY_WEB_PRODUCTS), set())
+        # The actual reviewed policy is exercised below, not the synthetic
+        # bypass used by unrelated source/URL/installed-native regression tests.
+        expected = {
+            "onesa-mobile", "pasofi", "onesa-drone", "onesa-robot",
+            "smart-farmer", "smart-logistics", "smart-factory", "onesa-ai-platform",
+            "company-portal", "documents-public", "onesa-security",
+        }
+        self.assertEqual(REVIEWED_VERCEL_HOBBY_WEB_PRODUCTS, frozenset(expected))
+        doc = copy.deepcopy(self.document)
+        row = next(x for x in doc["entries"] if x["product"] == "pasofi" and x["platform"] == "web")
+        candidate = "f" * 40
+        row.update(decision="GO", candidate=candidate,
+                   release_url="https://pasofi.mobile.onesa.eu",
+                   evidence=self.evidence_for("pasofi", candidate),
+                   workflow="Real paid hotspot-to-internet acceptance",
+                   environment="production", role_tested="customer",
+                   observed_result="Payment, RADIUS and browsing succeeded",
+                   support_owner="operations", operating_limits="Qualified pilot site", blocker="")
+        self.assertEqual(validate(doc), [])  # Other gates are independently satisfied in this fixture.
+        with patch.object(release_gate, "VERCEL_HOBBY_WEB_PRODUCTS", REVIEWED_VERCEL_HOBBY_WEB_PRODUCTS):
+            errors = validate(doc)
+            self.assertTrue(any("commercial web GO blocked" in error and "pasofi" in error
+                                for error in errors), errors)
+            row["decision"] = "NO-GO"
+            row["blocker"] = "Commercial hosting remains unqualified"
+            self.assertEqual(validate(doc), [])
+            self.assertFalse({"identity", "documents-internal"} & release_gate.VERCEL_HOBBY_WEB_PRODUCTS)
 
     def test_readonly_vercel_deployment_alignment_never_grants_pasofi_commercial_go(self):
         row = next(x for x in self.document["entries"]
