@@ -59,6 +59,19 @@ PRODUCTION_WEB_HOSTS = {
 }
 
 
+# Verified against the connected DruHustle Vercel team on 2026-11-21.
+# The team is on Hobby, which permits only personal/non-commercial hosting.
+# Keep known Vercel-hosted commercial web clients NO-GO until each source,
+# canonical hostname and alternative provider has independent release evidence.
+# Updating this reviewed inventory requires a separate, evidence-backed change;
+# a passing build or an aspirational migration plan does not release this gate.
+VERCEL_HOBBY_WEB_PRODUCTS = frozenset({
+    "onesa-mobile", "pasofi", "onesa-drone", "onesa-robot",
+    "smart-farmer", "smart-logistics", "smart-factory", "onesa-ai-platform",
+    "company-portal", "documents-public", "onesa-security",
+})
+
+
 def nonblank(value):
     return isinstance(value, str) and bool(value.strip())
 
@@ -381,6 +394,8 @@ def validate(document, require_go=False):
                 if not valid_evidence(link):
                     errors.append(f"{key}: evidence[{evidence_index}] must be a credential-free HTTPS URL")
         if row.get("decision") == "GO":
+            if row["platform"] == "web" and row["product"] in VERCEL_HOBBY_WEB_PRODUCTS:
+                errors.append(f"{key}: commercial web GO blocked: Vercel Hobby is non-commercial; verify a compliant hosting cutover and update the reviewed inventory")
             if not nonblank(row.get("candidate")):
                 errors.append(f"{key}: GO requires an exact release candidate")
             if not nonblank(row.get("release_url")) or (
