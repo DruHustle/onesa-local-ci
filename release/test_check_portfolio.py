@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from release import check_portfolio as release_gate
+from release.check_portfolio import VERCEL_HOBBY_WEB_PRODUCTS as REVIEWED_VERCEL_HOBBY_WEB_PRODUCTS
 from release.check_portfolio import (APPROVED_SOURCE_JOBS, APPROVED_SOURCE_WORKFLOWS,
                                      SOURCE_REPOSITORIES, has_source_bound_evidence, valid_production_web_url,
                                      validate, verify_source_runs)
@@ -56,7 +57,6 @@ class PortfolioGateTests(unittest.TestCase):
 
     def test_verified_hobby_plan_blocks_commercial_web_release_even_with_other_evidence(self):
         self.assertEqual(set(release_gate.VERCEL_HOBBY_WEB_PRODUCTS), set())
-        from release.check_portfolio import VERCEL_HOBBY_WEB_PRODUCTS
         # The actual reviewed policy is exercised below, not the synthetic
         # bypass used by unrelated source/URL/installed-native regression tests.
         expected = {
@@ -64,6 +64,7 @@ class PortfolioGateTests(unittest.TestCase):
             "smart-farmer", "smart-logistics", "smart-factory", "onesa-ai-platform",
             "company-portal", "documents-public", "onesa-security",
         }
+        self.assertEqual(REVIEWED_VERCEL_HOBBY_WEB_PRODUCTS, frozenset(expected))
         doc = copy.deepcopy(self.document)
         row = next(x for x in doc["entries"] if x["product"] == "pasofi" and x["platform"] == "web")
         candidate = "f" * 40
@@ -75,7 +76,7 @@ class PortfolioGateTests(unittest.TestCase):
                    observed_result="Payment, RADIUS and browsing succeeded",
                    support_owner="operations", operating_limits="Qualified pilot site", blocker="")
         self.assertEqual(validate(doc), [])  # Other gates are independently satisfied in this fixture.
-        with patch.object(release_gate, "VERCEL_HOBBY_WEB_PRODUCTS", frozenset(expected)):
+        with patch.object(release_gate, "VERCEL_HOBBY_WEB_PRODUCTS", REVIEWED_VERCEL_HOBBY_WEB_PRODUCTS):
             errors = validate(doc)
             self.assertTrue(any("commercial web GO blocked" in error and "pasofi" in error
                                 for error in errors), errors)
