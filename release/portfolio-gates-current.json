@@ -421,12 +421,13 @@
       "evidence": [
         "https://github.com/DruHustle/onesa-ai-platform/pull/323",
         "https://github.com/DruHustle/onesa-ai-platform/pull/355",
-        "https://github.com/DruHustle/onesa-ai-platform/actions/runs/44907140308"
+        "https://github.com/DruHustle/onesa-ai-platform/actions/runs/44907140308",
+        "https://github.com/DruHustle/onesa-ai-platform/commit/5de806463d706ffc68ef9c20edfbcd49fbe39f6c"
       ],
-      "blocker": "Real AI inference, STT/TTS accuracy and audible output, full browser/native and production customer acceptance unverified. Browser speech PR #355 remains draft and not deployed.",
+      "blocker": "Browser speech implementation merged to dev only; no real microphone/audio, supported native STT/TTS, realtime voice, authenticated production inference or final rollout acceptance.",
       "environment": "staging candidate",
       "role_tested": "",
-      "observed_result": "2026-11-21: draft PR #355 adds opt-in browser speech dictation and synthesis; exact-head frontend lint/typecheck/build and security passed. Browser/E2E and real STT/TTS, voice quality, provider inference and production workflow acceptance remain unqualified.",
+      "observed_result": "2026-11-21 browser speech entry and per-assistant response speech synthesis controls merged into dev after exact-head platform checks green, including Chromium/WebKit/Firefox, source security, frontend and docs. Browser microphone/audible output in real device and production AI-provider inference not qualified.",
       "support_owner": "ai",
       "operating_limits": "Not qualified"
     },
@@ -484,12 +485,13 @@
       "workflow": "Portal content admin and role isolation",
       "evidence": [
         "https://github.com/DruHustle/onesa-portal/pull/445",
-        "https://github.com/DruHustle/onesa-portal/actions/runs/44906515572"
+        "https://github.com/DruHustle/onesa-portal/actions/runs/44906515572",
+        "https://github.com/DruHustle/onesa-portal/commit/cf15848b487de17cc4bfd45cfc1ab9e17d73fd40"
       ],
-      "blocker": "Production browser, administrator SSO and product-grant acceptance unverified; infrastructure dashboard only has draft HTTP-only classification correction, not actual resource metrics or external alert delivery",
+      "blocker": "Portal customer/admin SSO and production core flows not end-to-end qualified; infrastructure dashboard live worker corrected, but VM/DB/backup real telemetry, owner login, external alert receipt and recovery still unverified.",
       "environment": "production (unverified)",
       "role_tested": "",
-      "observed_result": "2026-11-21: separate draft infrastructure dashboard Worker correction PR #445, source-controlled existing Cloudflare Worker. New HTTP-only fail-closed Worker unit checks and hygiene passed. No live Worker promotion; administrator, registration and service acceptance remain untested.",
+      "observed_result": "2026-11-21 protected Cloudflare it-infrastructure Worker updated to exact verified source, deployment version 59eb64be-d480-4280-b693-58361d855cdc. Cloudflare Access policy now only accepts infrastructure_admin=approved claim, removing generic admin/engineer alternatives. Worker HTTP-only checks are unverified/UNKNOWN (no false green). Portal CI passed; no authenticated browser or live Oracle metrics acceptance.",
       "support_owner": "portal",
       "operating_limits": "Not qualified"
     },
@@ -501,11 +503,14 @@
       "candidate": "",
       "release_url": "https://docs.onesa.eu",
       "workflow": "Anonymous published deep link, search and download",
-      "evidence": [],
-      "blocker": "Production browser and role acceptance unverified",
+      "evidence": [
+        "https://github.com/DruHustle/onesa-documents/pull/52",
+        "https://github.com/DruHustle/onesa-documents/commit/836df76b42212da9e8cb57baaf85e8cc9bfb3470"
+      ],
+      "blocker": "Cloudflare GitHub Pages integration unhealthy; static docs preview and deep links, asset comparison, accessible public release, commercial-terms and final DNS cutover not qualified.",
       "environment": "production (unverified)",
       "role_tested": "",
-      "observed_result": "Not tested on the release candidate",
+      "observed_result": "2026-11-21 deterministic checksum-verified public-only static export passed new Cloudflare Pages Free limit tests and existing Documents CI, merged main. Cloudflare Git-linked shadow Pages project creation returned provider installation error; DNS and original public hosting unchanged.",
       "support_owner": "documents",
       "operating_limits": "Not qualified"
     },
@@ -533,11 +538,13 @@
       "candidate": "",
       "release_url": "https://account.onesa.eu",
       "workflow": "OIDC, registration, MFA, recovery and return",
-      "evidence": [],
-      "blocker": "Auth0 custom-domain DNS and Onesa Identity Oracle tunnel DNS observed, but Identity origin availability, end-to-end registration, MFA, account approval/revocation and product callbacks not independently qualified",
+      "evidence": [
+        "https://github.com/DruHustle/onesa-portal/actions/runs/44910197532"
+      ],
+      "blocker": "Onesa Identity origin readiness now verified externally; live Auth0 registration, MFA, product callbacks, role approval/revocation and session isolation remain unqualified.",
       "environment": "production (unverified)",
       "role_tested": "",
-      "observed_result": "2026-11-21 Cloudflare DNS read: auth.onesa.eu points to approved Auth0 custom-domain target; account.onesa.eu is proxied through existing Oracle tunnel. Live Identity app readiness, protected login, registered accounts and MFA not tested.",
+      "observed_result": "2026-11-21 13:42:48 UTC independent GitHub-hosted public /readyz probe returned valid Onesa Identity JSON (service=onesa-identity, ready=true) on first attempt. Cloudflare OIDC domain and Account Tunnel DNS were separately inspected. No end-to-end Auth0 registration, MFA, product grant, revocation or recovery acceptance performed.",
       "support_owner": "identity",
       "operating_limits": "Not qualified"
     },
