@@ -1,6 +1,6 @@
 {
   "target_date": "2026-11-30",
-  "updated": "2026-11-20",
+  "updated": "2026-11-21",
   "entries": [
     {
       "product": "onesa-mobile",
@@ -73,10 +73,10 @@
         "https://vercel.com/druhustles-projects/pasofi/6f7ULqi5JVDMSFkQAtFWmFNcohtZ",
         "https://github.com/DruHustle/pasofi/issues/144"
       ],
-      "blocker": "Merchant purchase, receipt, RADIUS, router internet access and quota expiry unverified",
+      "blocker": "No verified live merchant payment-to-entitlement-to-RADIUS-to-internet chain or site acceptance; connected Stripe account is test-only sandbox, and Vercel commercial hosting entitlement unverified",
       "environment": "production Vercel deployment metadata; live customer workflow unverified",
       "role_tested": "",
-      "observed_result": "2026-11-20 read-only Vercel: deployment dpl_6f7ULqi5JVDMSFkQAtFWmFNcohtZ READY, linked to verified canonical pasofi.mobile.onesa.eu alias, source 51f3a0f92680e3fc00a3de51ed2529ca48ffa58f equals GitHub main. No authenticated purchase, RADIUS, router, metering or guest device acceptance was executed.",
+      "observed_result": "2026-11-20 read-only Vercel: deployment dpl_6f7ULqi5JVDMSFkQAtFWmFNcohtZ READY, linked to verified canonical pasofi.mobile.onesa.eu alias, source 51f3a0f92680e3fc00a3de51ed2529ca48ffa58f equals GitHub main. No authenticated purchase, RADIUS, router, metering or guest device acceptance was executed. 2026-11-21 connected Stripe account is sandbox/test mode; no live transaction, hotspot activation or guest-device entitlement was executed.",
       "support_owner": "commercial-wifi",
       "operating_limits": "Not qualified"
     },
@@ -248,12 +248,16 @@
       "release_url": null,
       "workflow": "Protected customer/operator workflow and Onesa callback",
       "evidence": [
-        "https://github.com/DruHustle/smart-farmer/actions/runs/43645620532"
+        "https://github.com/DruHustle/smart-farmer/actions/runs/43645620532",
+        "https://github.com/DruHustle/smart-farmer/actions/runs/44905808303",
+        "https://github.com/DruHustle/smart-farmer/issues/57",
+        "https://github.com/DruHustle/smart-farmer/issues/58",
+        "https://github.com/DruHustle/smart-farmer/pull/55"
       ],
-      "blocker": "CI native artifact exists; signed distribution, final installed workflow and store receipt unverified",
+      "blocker": "Exact PR #55 native run: iOS farm offline Forum navigation FAILED after login, and iOS tablet username assertion FAILED; physical iOS/store distribution and sign-in acceptance unverified",
       "environment": "device (unverified)",
       "role_tested": "",
-      "observed_result": "Native acceptance artifacts retained; iOS rerun and physical device release unverified",
+      "observed_result": "2026-11-21 native run 44905808303: iOS farm login succeeded, then offline.yaml could not find enabled tab-forum; iPad initial login failed exact native_owner assertion. Python bulk username recovery regression passed in CI, but these native failures block release.",
       "support_owner": "operations",
       "operating_limits": "Not qualified",
       "store_submission": "not-submitted",
@@ -269,12 +273,13 @@
       "release_url": null,
       "workflow": "Protected customer/operator workflow and Onesa callback",
       "evidence": [
-        "https://github.com/DruHustle/smart-farmer/actions/runs/43645620532"
+        "https://github.com/DruHustle/smart-farmer/actions/runs/43645620532",
+        "https://github.com/DruHustle/smart-farmer/actions/runs/44905808303"
       ],
-      "blocker": "CI native artifact exists; signed distribution, final installed workflow and store receipt unverified",
+      "blocker": "Only Android Onesa native job passed at observed revision; Farm native acceptance completion, signed device workflow and store receipt unverified",
       "environment": "device (unverified)",
       "role_tested": "",
-      "observed_result": "Native acceptance artifacts retained; iOS rerun and physical device release unverified",
+      "observed_result": "2026-11-21 exact-head native run: Android (Onesa identity) job passed; Android farm job still in progress at time of evidence update. Signed package, real device customer workflow and store acceptance not verified.",
       "support_owner": "operations",
       "operating_limits": "Not qualified",
       "store_submission": "not-submitted",
@@ -414,12 +419,14 @@
       "release_url": null,
       "workflow": "Protected customer/operator workflow and Onesa callback",
       "evidence": [
-        "https://github.com/DruHustle/onesa-ai-platform/pull/323"
+        "https://github.com/DruHustle/onesa-ai-platform/pull/323",
+        "https://github.com/DruHustle/onesa-ai-platform/pull/355",
+        "https://github.com/DruHustle/onesa-ai-platform/actions/runs/44907140308"
       ],
-      "blocker": "Production workflow acceptance unverified",
+      "blocker": "Real AI inference, STT/TTS accuracy and audible output, full browser/native and production customer acceptance unverified. Browser speech PR #355 remains draft and not deployed.",
       "environment": "staging candidate",
       "role_tested": "",
-      "observed_result": "CI passed; production customer workflow untested",
+      "observed_result": "2026-11-21: draft PR #355 adds opt-in browser speech dictation and synthesis; exact-head frontend lint/typecheck/build and security passed. Browser/E2E and real STT/TTS, voice quality, provider inference and production workflow acceptance remain unqualified.",
       "support_owner": "ai",
       "operating_limits": "Not qualified"
     },
@@ -475,11 +482,14 @@
       "candidate": "",
       "release_url": "https://portal.onesa.eu/admin",
       "workflow": "Portal content admin and role isolation",
-      "evidence": [],
-      "blocker": "Production browser and role acceptance unverified",
+      "evidence": [
+        "https://github.com/DruHustle/onesa-portal/pull/445",
+        "https://github.com/DruHustle/onesa-portal/actions/runs/44906515572"
+      ],
+      "blocker": "Production browser, administrator SSO and product-grant acceptance unverified; infrastructure dashboard only has draft HTTP-only classification correction, not actual resource metrics or external alert delivery",
       "environment": "production (unverified)",
       "role_tested": "",
-      "observed_result": "Not tested on the release candidate",
+      "observed_result": "2026-11-21: separate draft infrastructure dashboard Worker correction PR #445, source-controlled existing Cloudflare Worker. New HTTP-only fail-closed Worker unit checks and hygiene passed. No live Worker promotion; administrator, registration and service acceptance remain untested.",
       "support_owner": "portal",
       "operating_limits": "Not qualified"
     },
@@ -524,10 +534,10 @@
       "release_url": "https://account.onesa.eu",
       "workflow": "OIDC, registration, MFA, recovery and return",
       "evidence": [],
-      "blocker": "The Onesa Account application at account.onesa.eu is not yet serving a qualified Identity control plane (current tunnel ingress is HTTP 503). Auth0 at auth.onesa.eu is only the OIDC issuer. Verify live registration, MFA, role approval, recovery and product return.",
+      "blocker": "Auth0 custom-domain DNS and Onesa Identity Oracle tunnel DNS observed, but Identity origin availability, end-to-end registration, MFA, account approval/revocation and product callbacks not independently qualified",
       "environment": "production (unverified)",
       "role_tested": "",
-      "observed_result": "Not tested on the release candidate",
+      "observed_result": "2026-11-21 Cloudflare DNS read: auth.onesa.eu points to approved Auth0 custom-domain target; account.onesa.eu is proxied through existing Oracle tunnel. Live Identity app readiness, protected login, registered accounts and MFA not tested.",
       "support_owner": "identity",
       "operating_limits": "Not qualified"
     },
