@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "observedAt": "2026-11-28T16:37:38Z",
+  "observedAt": "2026-11-28T16:40:27Z",
   "purpose": "Inventory and blockers only; no release or portfolio approval",
   "products": [
     {
@@ -366,8 +366,8 @@
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "39c299f9150127d75f725413156293d28c977c0e",
-        "reviewUrl": "https://github.com/DruHustle/smart-farmer/pull/90",
+        "commit": "08194e2008ea771fa4932ea8b8d608f0562fad17",
+        "reviewUrl": "https://github.com/DruHustle/smart-farmer/pull/89",
         "baseBranch": "main"
       },
       "requiredChecks": [
@@ -443,7 +443,7 @@
       },
       "qualificationNotes": [
         "The release contract and 33 synthetic helper tests passed locally; no signing or provider upload was performed by this pipeline work.",
-        "Pipeline PR 90 remains separate from English PR 88 and the active native integration PR 89; coordinate source integration before distribution.",
+        "The current integration PR 89 incorporates pipeline PR 90 and native English changes. Its updated release helper and fresh native acceptance must qualify together at this exact source.",
         "Existing Apple app and internal group are verified; current candidate signing, provider processing and installed-device acceptance are not implied by those records."
       ]
     },

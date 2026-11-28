@@ -68,8 +68,9 @@ after the review-head workflows passed. Their rows bind the resulting main commi
 exact-main native qualification and the missing signing inputs remain required.
 Integration alone never dispatches a signed store release.
 
-Smart Farmer's pipeline proposal remains separate from the active native English
-and integration acceptance candidates. The Robot local backend run records 445
+Smart Farmer's current row binds integration PR 89, which incorporates the pipeline
+proposal and native English changes. Its updated native/helper acceptance must pass
+on that combined source before distribution. The Robot local backend run records 445
 passing cases and one unchanged Unix-socket test denied by the executor with EPERM.
 Its first hosted backend job passed, including that mandatory test. The subsequent
 observed-mirror corrections still require fresh exact-source qualification before
