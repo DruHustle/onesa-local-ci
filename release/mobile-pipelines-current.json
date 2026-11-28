@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "observedAt": "2026-11-28T17:22:06Z",
+  "observedAt": "2026-11-28T17:33:25Z",
   "purpose": "Inventory and blockers only; no release or portfolio approval",
   "products": [
     {
@@ -488,7 +488,9 @@
         "The actual post-pods assertion is included in the existing unsigned archive job; the current exact-head native qualification remains pending. The parent integration has an observed iOS invoice failure; neither source has a complete accepted native matrix.",
         "Existing Apple app/internal group records are verified. Signing, provider processing and installed-device acceptance remain separate.",
         "The already existing ios (invoice) check is now explicitly required by the distribution contract; manual exact-main native qualification must include that suite.",
-        "Observed parent iOS invoice failure: https://github.com/DruHustle/smart-farmer/actions/runs/46166133787/job/141043947896 . Diagnosis is separate; no failing gate is skipped or relabelled successful."
+        "Observed parent iOS invoice failure: https://github.com/DruHustle/smart-farmer/actions/runs/46166133787/job/141043947896 . Diagnosis is separate; no failing gate is skipped or relabelled successful.",
+        "Separate invoice-driver branch fix/ios-invoice-visible-navigation-20261128 is published at 47d9b0729abd7e8a4833c6cc0b403c34fa0dfb6e, tree 485b4f4d365ef65a94f5e8566b816e2380dfe124, above parent 08194e2: https://github.com/DruHustle/smart-farmer/compare/integrate/all-farmer-prs-20261128...fix/ios-invoice-visible-navigation-20261128 . It is not integrated and has no executed invoice pass.",
+        "The reviewed driver correction keeps full visibility and actual taps, with a manual-only invoice selector that rejects the Onesa diagnostic conflict before native jobs. All 73 local Python harness tests passed and independent review found no remaining blocker; targeted native qualification and the complete PR91 six-suite gate remain required."
       ],
       "integratedPipeline": null,
       "reviewedSourceBaseline": {
@@ -742,7 +744,7 @@
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "865a841ee74f28720326cbfa749a6c42283da479",
+        "commit": "ed796d442343578233d97aa3d256df00d2209b9d",
         "reviewUrl": "https://github.com/DruHustle/onesa-ai-platform/pull/372",
         "baseBranch": "dev"
       },
@@ -826,10 +828,19 @@
       "qualificationNotes": [
         "The new candidate lives at apps/mobile and preserves the dev prototype identity eu.onesa.aiplatform; the earlier prototype is retained. Its native bridge remains gated until exact-source backend acceptance.",
         "The shared release helper includes the reviewed Play Console observation and first-attempt guards, strict source/CI binding and pinned generated-template behavior; no signing or provider upload occurred.",
-        "The required current-head backend job and Android debug build have passed. Native source/bundles, Android/iOS compile and the remaining protected product checks are independently required before normal dev-to-staging-to-main promotion."
+        "The earlier 865a841e backend and Android debug checks passed; these receipts remain scoped to that earlier source. Current ed796d44 checks are pending. Native source/bundles, Android/iOS compile and the remaining protected product checks are independently required before normal dev-to-staging-to-main promotion.",
+        "The current source corrects the generator-owned schema documentation omission. Exact-source release config, native package and Expo identities were read at ed796d44 and remain equal to the previous candidate."
       ],
       "integratedPipeline": null,
-      "reviewedSourceBaseline": null
+      "reviewedSourceBaseline": {
+        "commit": "865a841ee74f28720326cbfa749a6c42283da479",
+        "reviewUrl": "https://github.com/DruHustle/onesa-ai-platform/pull/372",
+        "branch": "feature/native-ai-project-20261128",
+        "scope": [
+          "Backend and Android debug checks passed at this exact earlier PR head",
+          "Later ed796d442343578233d97aa3d256df00d2209b9d corrects only generator-owned SCHEMA.md and database.mmd; its new-head checks remain pending and earlier success is not relabelled"
+        ]
+      }
     }
   ]
 }

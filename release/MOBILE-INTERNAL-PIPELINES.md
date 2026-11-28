@@ -114,6 +114,19 @@ invoice gate is not skipped or relabelled successful.
 The existing `ios (invoice)` suite is explicitly included in the final release
 contract and must be included in manual exact-main native qualification.
 
+A separate [invoice-driver follow-up](https://github.com/DruHustle/smart-farmer/compare/integrate/all-farmer-prs-20261128...fix/ios-invoice-visible-navigation-20261128)
+is published at `47d9b0729abd7e8a4833c6cc0b403c34fa0dfb6e`, with independent
+review and 73 passing local Python harness tests. It preserves full visibility and
+actual taps, and its invoice-only selector is restricted to manual dispatch with
+conflicting Onesa diagnostics rejected before native work. It is not integrated
+and has no executed invoice pass; the canonical helper source stays at PR 91
+`c51eb675b93c6705548fc708eaf5576301d3fe5b`, with the full six-suite requirement.
+
+AI's current candidate `ed796d442343578233d97aa3d256df00d2209b9d` corrects only
+generator-owned schema documentation. Earlier backend and Android successes remain
+bound to `865a841ee74f28720326cbfa749a6c42283da479`; new-head checks are pending.
+The three exact-source native contract files were re-read and remain unchanged.
+
 Robot's local backend run recorded 445 passing cases and one unchanged Unix-socket
 test denied by the executor with EPERM. Its exact final review head then passed all
 12 applicable hosted checks, including the mandatory backend test, cross-browser
