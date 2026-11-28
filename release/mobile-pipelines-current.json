@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "observedAt": "2026-11-28T16:40:27Z",
+  "observedAt": "2026-11-28T17:22:06Z",
   "purpose": "Inventory and blockers only; no release or portfolio approval",
   "products": [
     {
@@ -13,8 +13,8 @@
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "3af6eada905f3def44f7ed9b8f35426f155ac7c6",
-        "reviewUrl": "https://github.com/DruHustle/onesa-mobile/pull/49",
+        "commit": "d52e7321b12040f9f75a1ff48e32674a67784c30",
+        "reviewUrl": "https://github.com/DruHustle/onesa-mobile/pull/50",
         "baseBranch": "main"
       },
       "requiredChecks": [
@@ -56,6 +56,7 @@
             "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
           ],
           "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Pass every required product and native check at this exact main commit before an internal release",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
@@ -86,10 +87,17 @@
         }
       },
       "qualificationNotes": [
-        "The release contract and 33 synthetic helper tests passed locally; no signing or provider upload was performed by this pipeline work.",
-        "Integrated through the normal reviewed PR after its checks passed; this snapshot records the resulting main commit. Exact-main native qualification remains required; no store release was dispatched.",
+        "The baseline pipeline was normally merged in PR 49. PR 50 preserves that main source and adds fresh Play Console observation plus the product-specific complete CocoaPods privacy guard.",
+        "All 56 credential-free helper tests, release contract and 17 inline shell syntax checks passed; the reviewed four-package/19-input aggregation replay passed and independent agent review found no remaining blocker.",
+        "Published tree c4abd389beb41c68a5dff3ad5f076c4036bcdba3 exactly matches the reviewed local tree. Current-head hosted checks remain required; no app, native or dependency source changed and no signing/store upload occurred.",
         "Preserves the existing preview package identity eu.onesa.mobile.preview and its product-owned native client."
-      ]
+      ],
+      "integratedPipeline": {
+        "commit": "3af6eada905f3def44f7ed9b8f35426f155ac7c6",
+        "reviewUrl": "https://github.com/DruHustle/onesa-mobile/pull/49",
+        "branch": "main"
+      },
+      "reviewedSourceBaseline": null
     },
     {
       "product": "pasofi",
@@ -101,9 +109,9 @@
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "bada3e6b5f13c2f3bb0e0aa17ef1d1cba2c8dce0",
-        "reviewUrl": "https://github.com/DruHustle/pasofi/pull/220",
-        "baseBranch": "main"
+        "commit": "c5b574ac7c2c74025c826d40c2b61caf77e126f5",
+        "reviewUrl": "https://github.com/DruHustle/pasofi/pull/222",
+        "baseBranch": "fix/bundle-payment-e2e-20261128"
       },
       "requiredChecks": [
         "verify",
@@ -144,6 +152,7 @@
             "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
           ],
           "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
@@ -167,15 +176,27 @@
             "Verify the exact signed candidate and its installed-device acceptance",
             "Complete the account owner's Apple API access/agreement step",
             "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
-            "Verify the existing app/internal group and provider processing for the exact candidate build"
+            "Verify the existing app/internal group and provider processing for the exact candidate build",
+            "Optional Apple Pay signing remains disabled until the matching merchant-authorized profile is supplied; payment processing configuration and eligible signed-device wallet acceptance are still required."
           ]
         }
       },
       "qualificationNotes": [
-        "The release contract and 33 synthetic helper tests passed locally; no signing or provider upload was performed by this pipeline work.",
-        "Payment integration and the reviewed release helper are combined in PR 220; signing and device-wallet acceptance are separate from sandbox card settlement.",
-        "Required web, Mac and Android checks passed at the reviewed source; iOS acceptance and source promotion remain independently checked."
-      ]
+        "Stacked PR 222 contains the reviewed Play guard and optional merchant-bound iOS signing selection. All 46 helper tests, release contract and 17 inline shell blocks passed locally; the previous Play correction also passed eight actual shell gate cases.",
+        "An empty PASOFI_APPLE_PAY_MERCHANT_ID keeps the checked-in card-only default. Only the registered merchant.com.onesa.pasofi with team YSD6XK5CLU can select the existing Apple Pay entitlement; profile, frozen context, receipt, exported Info and actual signed merchant/domain binding are checked.",
+        "The Apple Pay change touches four release/helper/test/docs files only; no native, backend or product configuration changed. No Xcode signing, certificate creation, provider activation or new payment transaction was performed.",
+        "PR 220 retains the separately qualified application/Oracle package B baseline. The updated PR 222 requires its own exact-source checks and has not changed that baseline branch or deployment."
+      ],
+      "integratedPipeline": null,
+      "reviewedSourceBaseline": {
+        "commit": "bada3e6b5f13c2f3bb0e0aa17ef1d1cba2c8dce0",
+        "reviewUrl": "https://github.com/DruHustle/pasofi/pull/220",
+        "branch": "fix/bundle-payment-e2e-20261128",
+        "scope": [
+          "Qualified application and Oracle packaging source B before the stacked shared Play Console and optional merchant-signing corrections",
+          "The baseline source and deployment are preserved. Later helper commits need their own qualification; native Apple Pay and Google Pay device acceptance remain unverified"
+        ]
+      }
     },
     {
       "product": "onesa-drone",
@@ -187,7 +208,7 @@
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "525756751de92833950563c76c01000ff1e2c4be",
+        "commit": "19387a436a66d4ef54aa7b399fa8ab977a267c6a",
         "reviewUrl": "https://github.com/DruHustle/onesa-drone/pull/114",
         "baseBranch": "dev"
       },
@@ -228,6 +249,7 @@
             "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
           ],
           "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
@@ -258,10 +280,12 @@
         }
       },
       "qualificationNotes": [
-        "The release contract and 33 synthetic helper tests passed locally; no signing or provider upload was performed by this pipeline work.",
-        "Preserves the existing dev native project and its managed identity and simulation restrictions.",
-        "The compatible Expo 58.1.0 patch passed 29 mobile tests and both exports; the exact bundled-template pin was updated and current hosted native qualification remains pending."
-      ]
+        "The reviewed Play Console and first-attempt guards pass 36 credential-free helper tests; no signing or provider upload occurred.",
+        "Preserves the existing dev native project, managed identity and simulation restrictions. The compatible Expo 58.1.0 update and exact bundled-template pin preserve app IDs and callback/account scope.",
+        "The compatible native patch passed 29 mobile tests and both exports. Current exact-source hosted product/native qualification and dev-to-staging-to-main promotion remain required."
+      ],
+      "integratedPipeline": null,
+      "reviewedSourceBaseline": null
     },
     {
       "product": "onesa-robot",
@@ -273,7 +297,7 @@
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "108be16e4a9a715d1252a02461bd4a3b79422e1f",
+        "commit": "232487fa29dd49ab872b86981d95185e71086326",
         "reviewUrl": "https://github.com/DruHustle/onesa-robot/pull/251",
         "baseBranch": "dev"
       },
@@ -320,6 +344,7 @@
             "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
           ],
           "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
@@ -350,11 +375,25 @@
         }
       },
       "qualificationNotes": [
-        "The release contract and 33 synthetic helper tests passed locally; no signing or provider upload was performed by this pipeline work.",
-        "Preserves the fuller existing dev native operator app, managed identity, MFA, ownership, supervision and independently checked Stop; no physical movement is authorized.",
-        "Local qualification passed 34 native tests, both native generations and exports, 93 web tests and 445 backend cases; one mandatory Unix-socket test received local EPERM and subsequently passed with the backend job on GitHub-hosted CI.",
-        "The current follow-up changes only two observed Ubuntu mirror hosts; 24 focused dependency tests passed. Current exact-head frontend/native hosted qualification remains pending."
-      ]
+        "PR 251 was normally merged to dev after fresh head/check/review verification, without bypass. Actual dev branch protection was disabled; this is not a claim of enforced protection.",
+        "Preserves the fuller existing dev native operator app, managed identity, MFA, ownership, supervision and independently checked Stop; no backend/auth/controller change or physical movement occurred.",
+        "Local verification passed 34 native tests, both native generations/exports, 93 web cases and 445 backend cases; the one mandatory Unix-socket EPERM environment failure subsequently passed on hosted CI.",
+        "Both observed Ubuntu mirror hosts were narrowly allowed, with 24 focused tests. The Play guard passed all 36 helper tests. Dev merge runs credential-free checks; store release still requires current main dispatch."
+      ],
+      "integratedPipeline": {
+        "commit": "232487fa29dd49ab872b86981d95185e71086326",
+        "reviewUrl": "https://github.com/DruHustle/onesa-robot/pull/251",
+        "branch": "dev"
+      },
+      "reviewedSourceBaseline": {
+        "commit": "d529b66264e44bc469c8ee1df1c10a64520b493a",
+        "reviewUrl": "https://github.com/DruHustle/onesa-robot/pull/251",
+        "branch": "ci/robot-native-store-release-20261128",
+        "scope": [
+          "The exact review head passed all 12 applicable checks, including full frontend/backend and actual Android/iOS native acceptance; the two store publication jobs were correctly skipped",
+          "The normal dev merge has identical tree 9fd9ee3c1187319063c10c0a8c88e3bf607239a0. Dev integration does not establish staging/main qualification, signed-device acceptance or physical hardware readiness"
+        ]
+      }
     },
     {
       "product": "smart-farmer",
@@ -366,9 +405,9 @@
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "08194e2008ea771fa4932ea8b8d608f0562fad17",
-        "reviewUrl": "https://github.com/DruHustle/smart-farmer/pull/89",
-        "baseBranch": "main"
+        "commit": "c51eb675b93c6705548fc708eaf5576301d3fe5b",
+        "reviewUrl": "https://github.com/DruHustle/smart-farmer/pull/91",
+        "baseBranch": "integrate/all-farmer-prs-20261128"
       },
       "requiredChecks": [
         "workflows",
@@ -379,6 +418,7 @@
         "android (farm)",
         "android (onesa)",
         "ios (farm)",
+        "ios (invoice)",
         "ios (onesa)",
         "ios (tablet)"
       ],
@@ -414,6 +454,7 @@
             "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
           ],
           "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
@@ -442,10 +483,23 @@
         }
       },
       "qualificationNotes": [
-        "The release contract and 33 synthetic helper tests passed locally; no signing or provider upload was performed by this pipeline work.",
-        "The current integration PR 89 incorporates pipeline PR 90 and native English changes. Its updated release helper and fresh native acceptance must qualify together at this exact source.",
-        "Existing Apple app and internal group are verified; current candidate signing, provider processing and installed-device acceptance are not implied by those records."
-      ]
+        "Stacked PR 91 corrects complete locked CocoaPods privacy aggregation and input custody without changing app/native/dependency source. It preserves the separately reviewed PR 89 integration baseline.",
+        "All 50 credential-free helper tests and resource-custody regressions passed. Published tree 763d8b74eba7cf7822d2dff3e5db28217d18f9e8 matches the reviewed local source.",
+        "The actual post-pods assertion is included in the existing unsigned archive job; the current exact-head native qualification remains pending. The parent integration has an observed iOS invoice failure; neither source has a complete accepted native matrix.",
+        "Existing Apple app/internal group records are verified. Signing, provider processing and installed-device acceptance remain separate.",
+        "The already existing ios (invoice) check is now explicitly required by the distribution contract; manual exact-main native qualification must include that suite.",
+        "Observed parent iOS invoice failure: https://github.com/DruHustle/smart-farmer/actions/runs/46166133787/job/141043947896 . Diagnosis is separate; no failing gate is skipped or relabelled successful."
+      ],
+      "integratedPipeline": null,
+      "reviewedSourceBaseline": {
+        "commit": "08194e2008ea771fa4932ea8b8d608f0562fad17",
+        "reviewUrl": "https://github.com/DruHustle/smart-farmer/pull/89",
+        "branch": "integrate/all-farmer-prs-20261128",
+        "scope": [
+          "Reviewed integration PR 89 incorporates the pipeline proposal, English native UI and concurrent product work",
+          "Complete native acceptance has not passed: the existing iOS invoice job 141043947896 failed in parent run 46166133787. Other matrix work and the separate follow-up remain unresolved; this baseline is not claimed qualified."
+        ]
+      }
     },
     {
       "product": "smart-logistics",
@@ -457,8 +511,8 @@
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "1afeb572cc8087839ef98a0fa68dc6a4f0972ea4",
-        "reviewUrl": "https://github.com/DruHustle/smart-logistics/pull/65",
+        "commit": "bfe00e8118b19f7689bf2bf585e0820f461640ec",
+        "reviewUrl": "https://github.com/DruHustle/smart-logistics/pull/66",
         "baseBranch": "main"
       },
       "requiredChecks": [
@@ -501,6 +555,7 @@
             "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
           ],
           "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Pass every required product and native check at this exact main commit before an internal release",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
@@ -531,10 +586,24 @@
         }
       },
       "qualificationNotes": [
-        "The release contract and 33 synthetic helper tests passed locally; no signing or provider upload was performed by this pipeline work.",
-        "Integrated through the normal reviewed PR after its checks passed; this snapshot records the resulting main commit. Exact-main native qualification remains required; no store release was dispatched.",
-        "Existing Android and iOS qualification checks are required at the final main source and may require the product's existing manual workflow."
-      ]
+        "The baseline pipeline and its Play guard follow-up were both normally merged after their applicable checks passed. Protected main enforcement was used without override; current merged tree b86b5803ca6e1a9bb7431711f86618d0aeb0978d matches the reviewed follow-up.",
+        "The Play guard passed all 36 helper tests, release contract and workflow checks. No app/native/runtime source changed and no signed store release was dispatched.",
+        "Earlier main native qualification is retained under its original source. The final main source still needs the existing exact-source distribution gates and missing signing inputs."
+      ],
+      "integratedPipeline": {
+        "commit": "bfe00e8118b19f7689bf2bf585e0820f461640ec",
+        "reviewUrl": "https://github.com/DruHustle/smart-logistics/pull/66",
+        "branch": "main"
+      },
+      "reviewedSourceBaseline": {
+        "commit": "1afeb572cc8087839ef98a0fa68dc6a4f0972ea4",
+        "reviewUrl": "https://github.com/DruHustle/smart-logistics/pull/65",
+        "branch": "main",
+        "scope": [
+          "Existing unsigned native qualification run 46166183469 belongs to this earlier exact main commit from PR 65",
+          "The receipt is not relabelled as qualification of current main bfe00e8118b19f7689bf2bf585e0820f461640ec; the Play follow-up changes only four helper/workflow/docs files"
+        ]
+      }
     },
     {
       "product": "smart-factory",
@@ -546,7 +615,7 @@
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "0ae5e8918e1d07bc04003e646987175f6aece67a",
+        "commit": "93bbeb9cfafb22e97dda926e387485bda59c9d34",
         "reviewUrl": "https://github.com/DruHustle/smart-factory/pull/48",
         "baseBranch": "main"
       },
@@ -613,6 +682,7 @@
             "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
           ],
           "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
@@ -643,10 +713,24 @@
         }
       },
       "qualificationNotes": [
-        "The release contract and 33 synthetic helper tests passed locally; no signing or provider upload was performed by this pipeline work.",
-        "The internal-release source job passed; current exact-head product CI reruns after the two observed Ubuntu runner mirror hosts were added.",
-        "All 23 focused dependency fixtures and the consolidation check passed for that correction; mandatory dashboard and native checks remain required."
-      ]
+        "PR 48 was normally merged to protected main after all 31 applicable checks passed, without override. Only 12 CI/helper/docs files changed; product runtime and native source are preserved.",
+        "The reviewed Play guard passed all 36 credential-free helper tests. The exact observed Ubuntu mirror-host corrections passed all 23 focused dependency fixtures and the reported consolidation check.",
+        "Current main still requires its exact-source distribution gates and missing signing inputs; no store release was dispatched. Repository main Git deployment is disabled and frontend cutover remains manual-only."
+      ],
+      "integratedPipeline": {
+        "commit": "93bbeb9cfafb22e97dda926e387485bda59c9d34",
+        "reviewUrl": "https://github.com/DruHustle/smart-factory/pull/48",
+        "branch": "main"
+      },
+      "reviewedSourceBaseline": {
+        "commit": "a0ecc09bea3030ac21c0bdae6eb4b2857afd9798",
+        "reviewUrl": "https://github.com/DruHustle/smart-factory/pull/48",
+        "branch": "ci/internal-mobile-store-release-20261128",
+        "scope": [
+          "The exact PR head passed all 31 applicable checks; only the two store publication jobs and one failure-only diagnostic were correctly skipped",
+          "The normal protected-main merge retains identical tree 3e67450ac340dd7ee35d6973b4d516950bddab33. Fresh-main/native qualification is separate and no store/physical operation occurred"
+        ]
+      }
     },
     {
       "product": "onesa-ai-platform",
@@ -658,7 +742,7 @@
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "8fb5d5d01d6d8a346711e7bd1502d8e4a0e1fccf",
+        "commit": "865a841ee74f28720326cbfa749a6c42283da479",
         "reviewUrl": "https://github.com/DruHustle/onesa-ai-platform/pull/372",
         "baseBranch": "dev"
       },
@@ -709,6 +793,7 @@
             "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
           ],
           "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
@@ -739,10 +824,12 @@
         }
       },
       "qualificationNotes": [
-        "The release contract and 33 synthetic helper tests passed locally; no signing or provider upload was performed by this pipeline work.",
-        "The new candidate lives at apps/mobile and preserves the dev prototype's eu.onesa.aiplatform product identity; the earlier prototype is retained.",
-        "The three native qualification jobs and all existing protected product checks are required. The workflow retains the explicit private hosted-allowance guard and current hosted CI is pending."
-      ]
+        "The new candidate lives at apps/mobile and preserves the dev prototype identity eu.onesa.aiplatform; the earlier prototype is retained. Its native bridge remains gated until exact-source backend acceptance.",
+        "The shared release helper includes the reviewed Play Console observation and first-attempt guards, strict source/CI binding and pinned generated-template behavior; no signing or provider upload occurred.",
+        "The required current-head backend job and Android debug build have passed. Native source/bundles, Android/iOS compile and the remaining protected product checks are independently required before normal dev-to-staging-to-main promotion."
+      ],
+      "integratedPipeline": null,
+      "reviewedSourceBaseline": null
     }
   ]
 }

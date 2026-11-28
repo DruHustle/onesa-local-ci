@@ -42,6 +42,47 @@ class MobilePipelineRegistry(unittest.TestCase):
         self.document["products"][0]["platforms"]["android"]["destination"] = "production"
         self.assertTrue(gate.validate(self.document))
 
+    def test_followup_candidate_retains_the_normally_merged_pipeline_baseline(self):
+        row = next(item for item in self.document["products"] if item["product"] == "onesa-mobile")
+        baseline = copy.deepcopy(row["integratedPipeline"])
+        self.assertEqual(baseline["branch"], "main")
+        row["source"]["commit"] = "b" * 40
+        row["source"]["reviewUrl"] = "https://github.com/DruHustle/onesa-mobile/pull/50"
+        self.assertEqual(gate.validate(self.document), [])
+        self.assertEqual(row["integratedPipeline"], baseline)
+        for value in ({**baseline, "commit": "main"},
+                      {**baseline, "reviewUrl": "https://example.test/pull/49"},
+                      {**baseline, "branch": "dev"},
+                      {"unexpected": "value"}):
+            row["integratedPipeline"] = value
+            self.assertTrue(gate.validate(self.document))
+
+    def test_dev_integration_is_explicit_and_does_not_expand_store_release_branches(self):
+        row = next(item for item in self.document["products"] if item["product"] == "onesa-robot")
+        self.assertEqual(row["integratedPipeline"]["branch"], "dev")
+        self.assertEqual(row["environment"]["allowedBranches"], ["main"])
+        self.assertEqual(gate.validate(self.document), [])
+        for branch in ("topic/unreviewed", None, ["dev"]):
+            row["integratedPipeline"]["branch"] = branch
+            self.assertTrue(gate.validate(self.document))
+
+    def test_stacked_source_requires_its_separate_reviewed_baseline(self):
+        row = next(item for item in self.document["products"] if item["product"] == "pasofi")
+        baseline = copy.deepcopy(row["reviewedSourceBaseline"])
+        self.assertEqual(baseline["commit"], "bada3e6b5f13c2f3bb0e0aa17ef1d1cba2c8dce0")
+        self.assertEqual(row["source"]["baseBranch"], baseline["branch"])
+        self.assertEqual(gate.validate(self.document), [])
+        row["reviewedSourceBaseline"] = None
+        self.assertTrue(gate.validate(self.document))
+        row["reviewedSourceBaseline"] = baseline
+        row["source"]["baseBranch"] = "unreviewed/other"
+        self.assertTrue(gate.validate(self.document))
+        row["source"]["baseBranch"] = baseline["branch"]
+        for field, value in (("commit", "main"), ("reviewUrl", "https://example.test/pull/220"),
+                             ("branch", "../other"), ("scope", [])):
+            row["reviewedSourceBaseline"] = {**baseline, field: value}
+            self.assertTrue(gate.validate(self.document))
+
     def test_input_names_do_not_accept_secret_values_or_imply_a_signing_key(self):
         row = self.document["products"][0]
         self.assertIn("ANDROID_PLAY_UPLOAD_STORE_PASSWORD", row["environment"]["configuredSecretNames"])

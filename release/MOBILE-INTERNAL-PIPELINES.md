@@ -6,6 +6,17 @@ points and observed protected-input names. Each repository owns its own build,
 signing, upload and recovery implementation; this controller does not dispatch a
 release or accept signing credentials.
 
+`source` identifies the latest recorded review candidate or resulting merged
+source. `integratedPipeline` separately records a normal merge with its explicit
+permanent branch. A Robot merge to dev cannot be mistaken for a main release.
+A null baseline means this snapshot records none; it does not make a claim about
+historical store builds or other release infrastructure.
+`reviewedSourceBaseline` retains an earlier reviewed integration or qualification
+source with its explicit evidence scope. It does not imply that its checks passed
+or that it was merged. PasoFi keeps its qualified application/Oracle package B
+separate from the stacked Play/merchant-signing correction; Smart Farmer's parent
+integration is recorded as reviewed with native acceptance still pending.
+
 The existing `portfolio-gates-current.json`, reviewed acceptance allowlists and
 NO-GO decisions remain authoritative and unchanged. A pipeline PR, generated native
 project, successful synthetic test, deployed web service or stored keystore password
@@ -63,18 +74,60 @@ pipelines do not accept that agreement, create certificates, export signing keys
 create app records or send tester invitations. Public App Review and production
 Google Play tracks are outside these internal workflows.
 
-Onesa Mobile and Smart Logistics were integrated through their normal reviewed PRs
-after the review-head workflows passed. Their rows bind the resulting main commits;
-exact-main native qualification and the missing signing inputs remain required.
-Integration alone never dispatches a signed store release.
+Onesa Mobile's baseline pipeline was normally merged in PR 49. Follow-up PR 50
+adds the reviewed Play guard and its product-specific complete CocoaPods privacy
+validation; the earlier main remains recorded separately. The privacy guard binds
+all 19 contributing files in four locked packages, preserves declaration custody
+after CocoaPods and validates even an unchanged first pods checkpoint. It changes
+no app/native/dependency source or privacy declaration.
 
-Smart Farmer's current row binds integration PR 89, which incorporates the pipeline
-proposal and native English changes. Its updated native/helper acceptance must pass
-on that combined source before distribution. The Robot local backend run records 445
-passing cases and one unchanged Unix-socket test denied by the executor with EPERM.
-Its first hosted backend job passed, including that mandatory test. The subsequent
-observed-mirror corrections still require fresh exact-source qualification before
-promotion. The registry never converts an environment limitation into a skip.
+Smart Logistics normally merged both its baseline PR 65 and the Play correction
+PR 66. Its earlier unsigned native run 46166183469 remains bound to main
+`1afeb572cc8087839ef98a0fa68dc6a4f0972ea4`; it is not relabelled as evidence for the
+later main `bfe00e8118b19f7689bf2bf585e0820f461640ec`. Robot PR 251 was normally
+merged to dev with an identical tree after all applicable review-head checks passed.
+These integrations do not dispatch a signed store release. Exact-main native
+qualification, normal branch promotion where applicable and signing inputs remain
+required.
+
+Smart Factory PR 48 was also normally merged to protected main after all 31
+applicable review-head checks passed. Its resulting tree is identical to the
+reviewed CI/helper/docs candidate. The recorded review-head qualification is
+separate from fresh-main/native checks; runtime, store and physical operations
+were not performed by that merge.
+
+Every Android dispatch requires a fresh observation of this app's Play Console
+Publishing overview: no unrelated ready-for-review changes and no concurrent
+Console/API writer. The explicit input defaults to false, and the uploader accepts
+only the first GitHub run attempt. The acknowledgement is not a stored environment
+input or receipt field. A later attempt requires inspecting the previous outcome
+and a new Console observation before a new dispatch. This addresses Google's
+[documented Console/API commit behavior](https://developers.google.com/android-publisher/concurrency-considerations).
+
+Smart Farmer's current row binds stacked PR 91 on integration PR 89, which combines
+the pipeline proposal, English native UI and concurrent product work. The complete
+locked privacy aggregation correction includes an actual post-pods archive check.
+The parent's existing iOS invoice job failed in run 46166133787; diagnosis and
+other matrix work remain unresolved. The new exact-head native run is pending.
+Their reviewed source identities do not imply native acceptance, and the failed
+invoice gate is not skipped or relabelled successful.
+The existing `ios (invoice)` suite is explicitly included in the final release
+contract and must be included in manual exact-main native qualification.
+
+Robot's local backend run recorded 445 passing cases and one unchanged Unix-socket
+test denied by the executor with EPERM. Its exact final review head then passed all
+12 applicable hosted checks, including the mandatory backend test, cross-browser
+frontend journeys and Android/iOS acceptance; the two store jobs were correctly
+skipped. The observed Ubuntu mirror fixes remain limited to the exact hosts seen
+on those runners. The registry never converts an environment limitation into a skip.
+
+PasoFi's optional iOS release selection is blank by default. The only reviewed
+merchant is `merchant.com.onesa.pasofi` under the existing Apple team; the helper
+binds its known entitlement file to the profile, build context, receipt and actual
+exported app. The native/backend sources and qualified package B remain unchanged.
+This code does not enable backend wallets, create certificates or establish device
+wallet acceptance. The required matching profile and merchant processing setup
+remain outstanding.
 
 ## Validation and read-only source checks
 
@@ -98,3 +151,14 @@ GO. Genuine release acceptance must use the existing independently reviewed
 portfolio evidence process and the product's protected workflow. An ambiguous
 upload remains unknown until the provider confirms the exact artifact/build, and
 must not cause another blind upload or a guessed build-counter change.
+
+## Controller verification status
+
+The combined existing and new controller suite passes 57 local tests. On
+2026-11-28, [hosted run 46166466650](https://github.com/DruHustle/onesa-local-ci/actions/runs/46166466650)
+for registry commit `c576a3cc88e0d8bf1f6cb03259080492752d96d6` stopped before any
+runner step began. GitHub's annotation reported either failed recent account
+payments or a spending limit requiring account review; it did not identify a code
+test failure or prove which account condition applies. The job was not rerun and
+no billing, spending or runner settings were changed. The registry PR remains
+unmerged while hosted validation is blocked.

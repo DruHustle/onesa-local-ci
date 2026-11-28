@@ -64,7 +64,7 @@ def validate(document):
         name = row["product"]
         label = name + ": "
         allowed = {"product", "repository", "mobilePath", "framework", "appId", "generatedNative",
-                   "workflow", "config", "source", "requiredChecks", "environment", "storeBindings",
+                   "workflow", "config", "source", "integratedPipeline", "reviewedSourceBaseline", "requiredChecks", "environment", "storeBindings",
                    "platforms", "qualificationNotes"}
         if set(row) != allowed:
             errors.append(label + "unsupported or missing product field")
@@ -79,12 +79,34 @@ def validate(document):
             errors.append(label + "unreviewed distribution entry point")
         source = row.get("source", {})
         expected_base = "dev" if name in {"onesa-drone", "onesa-robot", "onesa-ai-platform"} else "main"
+        allowed_bases = [expected_base]
+        baseline = row.get("reviewedSourceBaseline")
+        if baseline is not None:
+            if (not isinstance(baseline, dict) or set(baseline) != {"commit", "reviewUrl", "branch", "scope"}
+                    or not re.fullmatch(r"[0-9a-f]{40}", str(baseline.get("commit", "")))
+                    or not re.fullmatch(r"https://github\.com/DruHustle/" + re.escape(name) + r"/pull/[1-9][0-9]*", str(baseline.get("reviewUrl", "")))
+                    or not isinstance(baseline.get("branch"), str)
+                    or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,254}", baseline["branch"])
+                    or ".." in baseline["branch"] or "//" in baseline["branch"]
+                    or baseline["branch"].endswith(("/", ".", ".lock"))
+                    or not string_list(baseline.get("scope"), nonempty=True)):
+                errors.append(label + "reviewed source baseline requires a bounded source, branch and explicit scope")
+            else:
+                allowed_bases.append(baseline["branch"])
         if not isinstance(source, dict) or set(source) != {"commit", "reviewUrl", "baseBranch"}:
             errors.append(label + "source binding fields differ")
         elif (not re.fullmatch(r"[0-9a-f]{40}", str(source.get("commit", "")))
               or not re.fullmatch(r"https://github\.com/DruHustle/" + re.escape(name) + r"/pull/[1-9][0-9]*", str(source.get("reviewUrl", "")))
-              or source.get("baseBranch") != expected_base):
+              or source.get("baseBranch") not in allowed_bases):
             errors.append(label + "review must bind the exact canonical source and promotion branch")
+        integrated = row.get("integratedPipeline")
+        if integrated is not None:
+            integration_branches = {"dev", "staging", "main"} if expected_base == "dev" else {"main"}
+            if (not isinstance(integrated, dict) or set(integrated) != {"commit", "reviewUrl", "branch"}
+                    or not re.fullmatch(r"[0-9a-f]{40}", str(integrated.get("commit", "")))
+                    or not re.fullmatch(r"https://github\.com/DruHustle/" + re.escape(name) + r"/pull/[1-9][0-9]*", str(integrated.get("reviewUrl", "")))
+                    or not isinstance(integrated.get("branch"), str) or integrated["branch"] not in integration_branches):
+                errors.append(label + "integrated pipeline must retain its exact source, canonical review and permanent branch")
         checks = row.get("requiredChecks")
         if not string_list(checks, nonempty=True) or any(check in SELF_CHECKS for check in checks):
             errors.append(label + "independent required product checks are missing or ambiguous")
