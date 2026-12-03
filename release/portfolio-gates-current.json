@@ -1,6 +1,6 @@
 {
   "target_date": "2026-11-30",
-  "updated": "2026-11-21",
+  "updated": "2026-12-03",
   "entries": [
     {
       "product": "onesa-mobile",
@@ -65,18 +65,18 @@
       "platform": "web",
       "owner": "commercial-wifi",
       "decision": "NO-GO",
-      "candidate": "51f3a0f92680e3fc00a3de51ed2529ca48ffa58f",
+      "candidate": "017d030616df4f5ba18deb7f8e419c51691a8f67",
       "release_url": "https://pasofi.mobile.onesa.eu",
       "workflow": "Protected customer/operator workflow and Onesa callback",
       "evidence": [
-        "https://github.com/DruHustle/pasofi/commit/51f3a0f92680e3fc00a3de51ed2529ca48ffa58f",
-        "https://vercel.com/druhustles-projects/pasofi/6f7ULqi5JVDMSFkQAtFWmFNcohtZ",
-        "https://github.com/DruHustle/pasofi/issues/144"
+        "https://github.com/DruHustle/pasofi/commit/017d030616df4f5ba18deb7f8e419c51691a8f67",
+        "https://github.com/DruHustle/pasofi/actions/runs/47205729861",
+        "https://vercel.com/druhustles-projects/pasofi/dpl_HHaRKLHojR55yMJY1pBsFV1Xc2jd"
       ],
-      "blocker": "No verified live merchant payment-to-entitlement-to-RADIUS-to-internet chain or site acceptance; connected Stripe account is test-only sandbox, and Vercel commercial hosting entitlement unverified",
-      "environment": "production Vercel deployment metadata; live customer workflow unverified",
+      "blocker": "Live merchant payment-to-entitlement-to-RADIUS-to-internet, paid acceptance at both sites and Vercel commercial hosting entitlement remain unverified",
+      "environment": "production Vercel and Oracle, read-only browser and API smoke",
       "role_tested": "",
-      "observed_result": "2026-11-20 read-only Vercel: deployment dpl_6f7ULqi5JVDMSFkQAtFWmFNcohtZ READY, linked to verified canonical pasofi.mobile.onesa.eu alias, source 51f3a0f92680e3fc00a3de51ed2529ca48ffa58f equals GitHub main. No authenticated purchase, RADIUS, router, metering or guest device acceptance was executed. 2026-11-21 connected Stripe account is sandbox/test mode; no live transaction, hotspot activation or guest-device entitlement was executed.",
+      "observed_result": "2026-12-03 live Vercel alias matched main. Desktop and mobile-width checkout showed the $10 80 GB 30-day offer and the selected cash receipt flow. Oracle rollout passed encrypted backup and isolated restore checks. A paid hotspot session was outside this verification.",
       "support_owner": "commercial-wifi",
       "operating_limits": "Not qualified"
     },
@@ -85,39 +85,46 @@
       "platform": "ios",
       "owner": "commercial-wifi",
       "decision": "NO-GO",
-      "candidate": "9f1a1bb3a4d00f7888b790d6f501d17bb1667bea",
-      "release_url": null,
+      "candidate": "4fb34c21ce38b18d4805b2b7b8b185be664abe97",
+      "release_url": "https://github.com/DruHustle/pasofi/actions/runs/47202484887",
       "workflow": "Protected customer/operator workflow and Onesa callback",
       "evidence": [
-        "https://github.com/DruHustle/pasofi/pull/125",
-        "https://github.com/DruHustle/pasofi/pull/125"
+        "https://github.com/DruHustle/pasofi/commit/4fb34c21ce38b18d4805b2b7b8b185be664abe97",
+        "https://github.com/DruHustle/pasofi/actions/runs/47195137875",
+        "https://github.com/DruHustle/pasofi/actions/runs/47202484887"
       ],
-      "blocker": "Build configured iOS simulator at exact PR SHA, provide run ID/digest and rerun installed acceptance; physical iPhone, wallet and store still unverified",
-      "environment": "device (unverified)",
+      "blocker": "Physical iPhone, Apple Pay and paid site acceptance remain unverified. Public App Store review remains open",
+      "environment": "iPhone simulator and internal TestFlight",
       "role_tested": "",
-      "observed_result": "Installed iOS run used a retained artifact from an older commit; exact-source check now rejects stale artifact. New candidate build/installed rerun pending",
+      "observed_result": "2026-12-03 exact-source installed iPhone QA passed on Xcode 27.2. The signed build 1.0.3 (13) is Testing in the existing internal TestFlight group.",
       "support_owner": "commercial-wifi",
       "operating_limits": "Not qualified",
       "store_submission": "not-submitted",
-      "store_receipt": null
+      "store_receipt": "https://github.com/DruHustle/pasofi/actions/runs/47202484887",
+      "build_identifier": "1.0.3 (13)"
     },
     {
       "product": "pasofi",
       "platform": "android",
       "owner": "commercial-wifi",
       "decision": "NO-GO",
-      "candidate": "",
-      "release_url": null,
+      "candidate": "4fb34c21ce38b18d4805b2b7b8b185be664abe97",
+      "release_url": "https://github.com/DruHustle/pasofi/actions/runs/47196667523",
       "workflow": "Protected customer/operator workflow and Onesa callback",
-      "evidence": [],
-      "blocker": "Signed build, installed-device workflow and store receipt unverified",
-      "environment": "device (unverified)",
+      "evidence": [
+        "https://github.com/DruHustle/pasofi/commit/4fb34c21ce38b18d4805b2b7b8b185be664abe97",
+        "https://github.com/DruHustle/pasofi/actions/runs/47195137334",
+        "https://github.com/DruHustle/pasofi/actions/runs/47196667523"
+      ],
+      "blocker": "The signed bundle still needs accepted Play internal upload. Physical device, Google Pay and paid site acceptance remain unverified",
+      "environment": "Android emulator and verified signed AAB",
       "role_tested": "",
-      "observed_result": "Not tested on the release candidate",
+      "observed_result": "2026-12-03 exact-source installed Android QA passed and the signed upload AAB was verified. The release receipt is signed-not-uploaded.",
       "support_owner": "commercial-wifi",
       "operating_limits": "Not qualified",
       "store_submission": "not-submitted",
-      "store_receipt": null
+      "store_receipt": null,
+      "build_identifier": "1.0.3 (13)"
     },
     {
       "product": "onesa-drone",
