@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -17,6 +18,7 @@ from pathlib import Path
 import bootstrap as boot
 
 SERVICE = "onesa-local-ci.service"
+PORTAL_REPO = "DruHustle/onesa-portal"
 REQUIRED_LABELS = frozenset(("self-hosted", "linux", "arm64", boot.LABEL))
 REQUIRED_STEPS = frozenset((
     "Check documentation and system appearance on trusted Portal main",
@@ -30,10 +32,20 @@ def command(*args, timeout=35):
                           timeout=timeout, check=True).stdout
 
 
-def api(path):
+def api(path, *, repository=boot.REPO):
     raw = command("gh", "api", "--hostname", "github.com", "--method", "GET",
-                  f"repos/{boot.REPO}/{path}".rstrip("/"))
+                  f"repos/{repository}/{path}".rstrip("/"))
     return json.loads(raw)
+
+
+def main_revision(repository):
+    ref = api("git/ref/heads/main", repository=repository)
+    target = ref["object"]
+    sha = target["sha"]
+    if (ref.get("ref") != "refs/heads/main" or target.get("type") != "commit"
+            or not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha)):
+        raise ValueError("Expected the exact main commit")
+    return sha
 
 
 def guest(*args):
@@ -53,18 +65,22 @@ def parse_utc(value):
     return timestamp.astimezone(timezone.utc)
 
 
-def verify_dispatch(run, jobs, *, now=None):
-    """Prove a recent owner-dispatched local job ran on the expected runner."""
+def verify_dispatch(run, jobs, *, runner_id, controller_sha, portal_sha, now=None):
+    """Verify the current controller and Portal revisions on the enrolled runner."""
     now = now or datetime.now(timezone.utc)
-    if not isinstance(run, dict) or not isinstance(jobs, list) or len(jobs) > 100:
+    if (type(runner_id) is not int or runner_id < 1
+            or not isinstance(run, dict) or not isinstance(jobs, list) or len(jobs) > 100):
         return False
     repository = run.get("repository") or {}
     actor = run.get("actor") or {}
     triggering_actor = run.get("triggering_actor") or {}
     if any((
         repository.get("full_name") != boot.REPO,
+        repository.get("private") is not True,
         run.get("path") != ".github/workflows/" + boot.WORKFLOW,
         run.get("head_branch") != "main",
+        run.get("head_sha") != controller_sha,
+        run.get("display_title") != f"Portal {portal_sha} (local=true)",
         run.get("event") != "workflow_dispatch",
         run.get("status") != "completed",
         run.get("conclusion") != "success",
@@ -84,9 +100,11 @@ def verify_dispatch(run, jobs, *, now=None):
     job = local[0]
     if (job.get("run_id") != run.get("id")
             or job.get("run_attempt") != run.get("run_attempt")
+            or job.get("head_sha") != controller_sha
             or job.get("status") != "completed"
             or job.get("conclusion") != "success"
             or job.get("runner_name") != boot.VM
+            or type(job.get("runner_id")) is not int or job["runner_id"] != runner_id
             or not REQUIRED_LABELS.issubset({str(v).lower() for v in job.get("labels", [])})):
         return False
     steps = job.get("steps", [])
@@ -196,16 +214,27 @@ def probe(run_id=None):
 
     if run_id is not None and has_gh:
         try:
+            controller_sha = main_revision(boot.REPO)
+            portal_sha = main_revision(PORTAL_REPO)
             run = api(f"actions/runs/{run_id}")
             attempt = run["run_attempt"]
-            if not isinstance(attempt, int) or attempt < 1:
-                raise ValueError("Invalid attempt")
+            if run["id"] != run_id or type(attempt) is not int or attempt < 1:
+                raise ValueError("Invalid run or attempt")
             jobs = api(f"actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100")
             if jobs["total_count"] != len(jobs["jobs"]):
                 raise ValueError("Incomplete job inventory")
-            passed = verify_dispatch(run, jobs["jobs"])
+            passed = verify_dispatch(
+                run, jobs["jobs"], runner_id=remote.get("id") if remote else None,
+                controller_sha=controller_sha, portal_sha=portal_sha,
+            )
+            if passed and (controller_sha != main_revision(boot.REPO)
+                           or portal_sha != main_revision(PORTAL_REPO)):
+                raise ValueError("A main revision changed during verification")
+            if passed:
+                report["dispatch"] = {"run_id": run_id, "run_attempt": attempt,
+                                      "controller_sha": controller_sha, "portal_sha": portal_sha}
             add(report, "recent_local_dispatch", passed,
-                "Must be a recent successful, owner-dispatched run on this exact runner")
+                "Current controller and Portal revisions must pass on the enrolled runner")
         except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError,
                 subprocess.TimeoutExpired):
             add(report, "recent_local_dispatch", False, "Could not validate workflow run evidence")

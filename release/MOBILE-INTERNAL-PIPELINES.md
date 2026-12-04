@@ -1,8 +1,10 @@
 # Mobile internal distribution inventory
 
-`mobile-pipelines-current.json` records the eight authorized native products, their
-preserved package identities, exact candidates and their review, product-owned release entry
-points and observed protected-input names. Each repository owns its own build,
+`mobile-pipelines-current.json` records the eight authorized native products at
+its `observedAt` timestamp of 28 November 2026. It preserves the package identities,
+reviewed candidates, product-owned release entry points and protected-input names
+observed then. Use the current portfolio record and exact product receipts for
+later release evidence. Each repository owns its own build,
 signing, upload and recovery implementation; this controller does not dispatch a
 release or accept signing credentials.
 
@@ -167,11 +169,10 @@ must not cause another blind upload or a guessed build-counter change.
 
 ## Controller verification status
 
-The combined existing and new controller suite passes 57 local tests. On
-2026-11-28, [hosted run 46166466650](https://github.com/DruHustle/onesa-local-ci/actions/runs/46166466650)
+The combined controller suite passed 57 local tests on 28 November 2026. On
+that date, [hosted run 46166466650](https://github.com/DruHustle/onesa-local-ci/actions/runs/46166466650)
 for registry commit `c576a3cc88e0d8bf1f6cb03259080492752d96d6` stopped before any
 runner step began. GitHub's annotation reported either failed recent account
 payments or a spending limit requiring account review; it did not identify a code
-test failure or prove which account condition applies. The job was not rerun and
-no billing, spending or runner settings were changed. The registry PR remains
-unmerged while hosted validation is blocked.
+test failure or prove which account condition applies. The historical run predates this reconciliation. Compare the candidate with the
+fresh hosted matrix before adopting it.
