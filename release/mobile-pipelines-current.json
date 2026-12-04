@@ -1,0 +1,846 @@
+{
+  "schema": 1,
+  "observedAt": "2026-11-28T17:33:25Z",
+  "purpose": "Inventory and blockers only; no release or portfolio approval",
+  "products": [
+    {
+      "product": "onesa-mobile",
+      "repository": "DruHustle/onesa-mobile",
+      "mobilePath": "onesa-mobile-frontend/mobile",
+      "framework": "expo",
+      "appId": "eu.onesa.mobile.preview",
+      "generatedNative": false,
+      "workflow": ".github/workflows/mobile-internal-release.yml",
+      "config": ".github/mobile-release.json",
+      "source": {
+        "commit": "d52e7321b12040f9f75a1ff48e32674a67784c30",
+        "reviewUrl": "https://github.com/DruHustle/onesa-mobile/pull/50",
+        "baseBranch": "main"
+      },
+      "requiredChecks": [
+        "Mobile API types and HTTP contracts",
+        "Mobile public, customer and staff web",
+        "Android debug compile (no release signing)",
+        "iOS simulator compile (unsigned)",
+        "Native app types and JS bundles",
+        "Container restart and encrypted recovery",
+        "Synthetic customer and hardware browser journeys"
+      ],
+      "environment": {
+        "name": "mobile-internal",
+        "allowedBranches": [
+          "main"
+        ],
+        "allowedTags": [],
+        "configuredSecretNames": [
+          "ANDROID_PLAY_UPLOAD_STORE_PASSWORD"
+        ],
+        "configuredVariableNames": [
+          "APPLE_TEAM_ID"
+        ]
+      },
+      "storeBindings": {
+        "appleTeamId": "YSD6XK5CLU",
+        "appStoreConnectAppId": null,
+        "internalGroupId": null
+      },
+      "platforms": {
+        "android": {
+          "destination": "google-play-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "ANDROID_PLAY_UPLOAD_ALIAS",
+            "ANDROID_PLAY_UPLOAD_CERT_SHA256",
+            "ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64",
+            "ANDROID_PLAY_UPLOAD_KEY_PASSWORD",
+            "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
+          ],
+          "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
+            "Pass every required product and native check at this exact main commit before an internal release",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Confirm internal-track processing for the exact package, version and build"
+          ]
+        },
+        "ios": {
+          "destination": "testflight-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "APPLE_DISTRIBUTION_CERT_SHA256",
+            "APPLE_DISTRIBUTION_P12_BASE64",
+            "APPLE_DISTRIBUTION_P12_PASSWORD",
+            "APPLE_PROVISIONING_PROFILE_BASE64",
+            "APP_STORE_CONNECT_APP_ID",
+            "APP_STORE_CONNECT_INTERNAL_GROUP_ID",
+            "APP_STORE_CONNECT_ISSUER_ID",
+            "APP_STORE_CONNECT_KEY_ID",
+            "APP_STORE_CONNECT_PRIVATE_KEY"
+          ],
+          "blockers": [
+            "Pass every required product and native check at this exact main commit before an internal release",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Complete the account owner's Apple API access/agreement step",
+            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
+            "Verify the existing app/internal group and provider processing for the exact candidate build"
+          ]
+        }
+      },
+      "qualificationNotes": [
+        "The baseline pipeline was normally merged in PR 49. PR 50 preserves that main source and adds fresh Play Console observation plus the product-specific complete CocoaPods privacy guard.",
+        "All 56 credential-free helper tests, release contract and 17 inline shell syntax checks passed; the reviewed four-package/19-input aggregation replay passed and independent agent review found no remaining blocker.",
+        "Published tree c4abd389beb41c68a5dff3ad5f076c4036bcdba3 exactly matches the reviewed local tree. Current-head hosted checks remain required; no app, native or dependency source changed and no signing/store upload occurred.",
+        "Preserves the existing preview package identity eu.onesa.mobile.preview and its product-owned native client."
+      ],
+      "integratedPipeline": {
+        "commit": "3af6eada905f3def44f7ed9b8f35426f155ac7c6",
+        "reviewUrl": "https://github.com/DruHustle/onesa-mobile/pull/49",
+        "branch": "main"
+      },
+      "reviewedSourceBaseline": null
+    },
+    {
+      "product": "pasofi",
+      "repository": "DruHustle/pasofi",
+      "mobilePath": "pasofi-frontend/mobile",
+      "framework": "capacitor",
+      "appId": "com.onesa.pasofi",
+      "generatedNative": false,
+      "workflow": ".github/workflows/mobile-internal-release.yml",
+      "config": ".github/mobile-release.json",
+      "source": {
+        "commit": "c5b574ac7c2c74025c826d40c2b61caf77e126f5",
+        "reviewUrl": "https://github.com/DruHustle/pasofi/pull/222",
+        "baseBranch": "fix/bundle-payment-e2e-20261128"
+      },
+      "requiredChecks": [
+        "verify",
+        "Verify Mac deployment launcher",
+        "Android debug APK (API unconfigured)",
+        "iOS unsigned Release simulator app (API unconfigured)",
+        "preview"
+      ],
+      "environment": {
+        "name": "mobile-internal",
+        "allowedBranches": [
+          "main"
+        ],
+        "allowedTags": [],
+        "configuredSecretNames": [
+          "ANDROID_PLAY_UPLOAD_STORE_PASSWORD"
+        ],
+        "configuredVariableNames": [
+          "ANDROID_PLAY_UPLOAD_CERT_SHA256",
+          "APPLE_TEAM_ID",
+          "APP_STORE_CONNECT_APP_ID",
+          "APP_STORE_CONNECT_INTERNAL_GROUP_ID"
+        ]
+      },
+      "storeBindings": {
+        "appleTeamId": "YSD6XK5CLU",
+        "appStoreConnectAppId": "6840019764",
+        "internalGroupId": "e4c2467d-e099-4407-bfe2-1766e0b6219e"
+      },
+      "platforms": {
+        "android": {
+          "destination": "google-play-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "ANDROID_PLAY_UPLOAD_ALIAS",
+            "ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64",
+            "ANDROID_PLAY_UPLOAD_KEY_PASSWORD",
+            "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
+          ],
+          "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Confirm internal-track processing for the exact package, version and build"
+          ]
+        },
+        "ios": {
+          "destination": "testflight-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "APPLE_DISTRIBUTION_CERT_SHA256",
+            "APPLE_DISTRIBUTION_P12_BASE64",
+            "APPLE_DISTRIBUTION_P12_PASSWORD",
+            "APPLE_PROVISIONING_PROFILE_BASE64",
+            "APP_STORE_CONNECT_ISSUER_ID",
+            "APP_STORE_CONNECT_KEY_ID",
+            "APP_STORE_CONNECT_PRIVATE_KEY"
+          ],
+          "blockers": [
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Complete the account owner's Apple API access/agreement step",
+            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
+            "Verify the existing app/internal group and provider processing for the exact candidate build",
+            "Optional Apple Pay signing remains disabled until the matching merchant-authorized profile is supplied; payment processing configuration and eligible signed-device wallet acceptance are still required."
+          ]
+        }
+      },
+      "qualificationNotes": [
+        "Stacked PR 222 contains the reviewed Play guard and optional merchant-bound iOS signing selection. All 46 helper tests, release contract and 17 inline shell blocks passed locally; the previous Play correction also passed eight actual shell gate cases.",
+        "An empty PASOFI_APPLE_PAY_MERCHANT_ID keeps the checked-in card-only default. Only the registered merchant.com.onesa.pasofi with team YSD6XK5CLU can select the existing Apple Pay entitlement; profile, frozen context, receipt, exported Info and actual signed merchant/domain binding are checked.",
+        "The Apple Pay change touches four release/helper/test/docs files only; no native, backend or product configuration changed. No Xcode signing, certificate creation, provider activation or new payment transaction was performed.",
+        "PR 220 retains the separately qualified application/Oracle package B baseline. The updated PR 222 requires its own exact-source checks and has not changed that baseline branch or deployment."
+      ],
+      "integratedPipeline": null,
+      "reviewedSourceBaseline": {
+        "commit": "bada3e6b5f13c2f3bb0e0aa17ef1d1cba2c8dce0",
+        "reviewUrl": "https://github.com/DruHustle/pasofi/pull/220",
+        "branch": "fix/bundle-payment-e2e-20261128",
+        "scope": [
+          "Qualified application and Oracle packaging source B before the stacked shared Play Console and optional merchant-signing corrections",
+          "The baseline source and deployment are preserved. Later helper commits need their own qualification; native Apple Pay and Google Pay device acceptance remain unverified"
+        ]
+      }
+    },
+    {
+      "product": "onesa-drone",
+      "repository": "DruHustle/onesa-drone",
+      "mobilePath": "frontend/drone/mobile",
+      "framework": "expo",
+      "appId": "eu.onesa.drone",
+      "generatedNative": true,
+      "workflow": ".github/workflows/mobile-internal-release.yml",
+      "config": ".github/mobile-release.json",
+      "source": {
+        "commit": "19387a436a66d4ef54aa7b399fa8ab977a267c6a",
+        "reviewUrl": "https://github.com/DruHustle/onesa-drone/pull/114",
+        "baseBranch": "dev"
+      },
+      "requiredChecks": [
+        "verification",
+        "publication-hygiene",
+        "mobile",
+        "mobile-android",
+        "mobile-ios"
+      ],
+      "environment": {
+        "name": "mobile-internal",
+        "allowedBranches": [
+          "main"
+        ],
+        "allowedTags": [],
+        "configuredSecretNames": [
+          "ANDROID_PLAY_UPLOAD_STORE_PASSWORD"
+        ],
+        "configuredVariableNames": [
+          "APPLE_TEAM_ID"
+        ]
+      },
+      "storeBindings": {
+        "appleTeamId": "YSD6XK5CLU",
+        "appStoreConnectAppId": null,
+        "internalGroupId": null
+      },
+      "platforms": {
+        "android": {
+          "destination": "google-play-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "ANDROID_PLAY_UPLOAD_ALIAS",
+            "ANDROID_PLAY_UPLOAD_CERT_SHA256",
+            "ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64",
+            "ANDROID_PLAY_UPLOAD_KEY_PASSWORD",
+            "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
+          ],
+          "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Confirm internal-track processing for the exact package, version and build"
+          ]
+        },
+        "ios": {
+          "destination": "testflight-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "APPLE_DISTRIBUTION_CERT_SHA256",
+            "APPLE_DISTRIBUTION_P12_BASE64",
+            "APPLE_DISTRIBUTION_P12_PASSWORD",
+            "APPLE_PROVISIONING_PROFILE_BASE64",
+            "APP_STORE_CONNECT_APP_ID",
+            "APP_STORE_CONNECT_INTERNAL_GROUP_ID",
+            "APP_STORE_CONNECT_ISSUER_ID",
+            "APP_STORE_CONNECT_KEY_ID",
+            "APP_STORE_CONNECT_PRIVATE_KEY"
+          ],
+          "blockers": [
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Complete the account owner's Apple API access/agreement step",
+            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
+            "Verify the existing app/internal group and provider processing for the exact candidate build"
+          ]
+        }
+      },
+      "qualificationNotes": [
+        "The reviewed Play Console and first-attempt guards pass 36 credential-free helper tests; no signing or provider upload occurred.",
+        "Preserves the existing dev native project, managed identity and simulation restrictions. The compatible Expo 58.1.0 update and exact bundled-template pin preserve app IDs and callback/account scope.",
+        "The compatible native patch passed 29 mobile tests and both exports. Current exact-source hosted product/native qualification and dev-to-staging-to-main promotion remain required."
+      ],
+      "integratedPipeline": null,
+      "reviewedSourceBaseline": null
+    },
+    {
+      "product": "onesa-robot",
+      "repository": "DruHustle/onesa-robot",
+      "mobilePath": "onesa-ai-robot-frontend/mobile",
+      "framework": "expo",
+      "appId": "eu.onesa.robot",
+      "generatedNative": true,
+      "workflow": ".github/workflows/mobile-internal-release.yml",
+      "config": ".github/mobile-release.json",
+      "source": {
+        "commit": "232487fa29dd49ab872b86981d95185e71086326",
+        "reviewUrl": "https://github.com/DruHustle/onesa-robot/pull/251",
+        "baseBranch": "dev"
+      },
+      "requiredChecks": [
+        "backend",
+        "changes",
+        "ci-summary",
+        "containers (backend)",
+        "containers (frontend)",
+        "frontend",
+        "pipeline-security / workflow-security",
+        "publication-hygiene",
+        "ros-contracts",
+        "native (ubuntu-24.04, android)",
+        "native (macos-26, ios)"
+      ],
+      "environment": {
+        "name": "mobile-internal",
+        "allowedBranches": [
+          "main"
+        ],
+        "allowedTags": [],
+        "configuredSecretNames": [
+          "ANDROID_PLAY_UPLOAD_STORE_PASSWORD"
+        ],
+        "configuredVariableNames": [
+          "APPLE_TEAM_ID"
+        ]
+      },
+      "storeBindings": {
+        "appleTeamId": "YSD6XK5CLU",
+        "appStoreConnectAppId": null,
+        "internalGroupId": null
+      },
+      "platforms": {
+        "android": {
+          "destination": "google-play-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "ANDROID_PLAY_UPLOAD_ALIAS",
+            "ANDROID_PLAY_UPLOAD_CERT_SHA256",
+            "ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64",
+            "ANDROID_PLAY_UPLOAD_KEY_PASSWORD",
+            "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
+          ],
+          "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Confirm internal-track processing for the exact package, version and build"
+          ]
+        },
+        "ios": {
+          "destination": "testflight-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "APPLE_DISTRIBUTION_CERT_SHA256",
+            "APPLE_DISTRIBUTION_P12_BASE64",
+            "APPLE_DISTRIBUTION_P12_PASSWORD",
+            "APPLE_PROVISIONING_PROFILE_BASE64",
+            "APP_STORE_CONNECT_APP_ID",
+            "APP_STORE_CONNECT_INTERNAL_GROUP_ID",
+            "APP_STORE_CONNECT_ISSUER_ID",
+            "APP_STORE_CONNECT_KEY_ID",
+            "APP_STORE_CONNECT_PRIVATE_KEY"
+          ],
+          "blockers": [
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Complete the account owner's Apple API access/agreement step",
+            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
+            "Verify the existing app/internal group and provider processing for the exact candidate build"
+          ]
+        }
+      },
+      "qualificationNotes": [
+        "PR 251 was normally merged to dev after fresh head/check/review verification, without bypass. Actual dev branch protection was disabled; this is not a claim of enforced protection.",
+        "Preserves the fuller existing dev native operator app, managed identity, MFA, ownership, supervision and independently checked Stop; no backend/auth/controller change or physical movement occurred.",
+        "Local verification passed 34 native tests, both native generations/exports, 93 web cases and 445 backend cases; the one mandatory Unix-socket EPERM environment failure subsequently passed on hosted CI.",
+        "Both observed Ubuntu mirror hosts were narrowly allowed, with 24 focused tests. The Play guard passed all 36 helper tests. Dev merge runs credential-free checks; store release still requires current main dispatch."
+      ],
+      "integratedPipeline": {
+        "commit": "232487fa29dd49ab872b86981d95185e71086326",
+        "reviewUrl": "https://github.com/DruHustle/onesa-robot/pull/251",
+        "branch": "dev"
+      },
+      "reviewedSourceBaseline": {
+        "commit": "d529b66264e44bc469c8ee1df1c10a64520b493a",
+        "reviewUrl": "https://github.com/DruHustle/onesa-robot/pull/251",
+        "branch": "ci/robot-native-store-release-20261128",
+        "scope": [
+          "The exact review head passed all 12 applicable checks, including full frontend/backend and actual Android/iOS native acceptance; the two store publication jobs were correctly skipped",
+          "The normal dev merge has identical tree 9fd9ee3c1187319063c10c0a8c88e3bf607239a0. Dev integration does not establish staging/main qualification, signed-device acceptance or physical hardware readiness"
+        ]
+      }
+    },
+    {
+      "product": "smart-farmer",
+      "repository": "DruHustle/smart-farmer",
+      "mobilePath": "smart-farmer-frontend/mobile",
+      "framework": "expo",
+      "appId": "eu.onesa.smartfarmer",
+      "generatedNative": false,
+      "workflow": ".github/workflows/mobile-internal-release.yml",
+      "config": ".github/mobile-release.json",
+      "source": {
+        "commit": "c51eb675b93c6705548fc708eaf5576301d3fe5b",
+        "reviewUrl": "https://github.com/DruHustle/smart-farmer/pull/91",
+        "baseBranch": "integrate/all-farmer-prs-20261128"
+      },
+      "requiredChecks": [
+        "workflows",
+        "native",
+        "storage",
+        "web-container",
+        "arm64-release",
+        "android (farm)",
+        "android (onesa)",
+        "ios (farm)",
+        "ios (invoice)",
+        "ios (onesa)",
+        "ios (tablet)"
+      ],
+      "environment": {
+        "name": "mobile-internal",
+        "allowedBranches": [
+          "main"
+        ],
+        "allowedTags": [],
+        "configuredSecretNames": [
+          "ANDROID_PLAY_UPLOAD_STORE_PASSWORD"
+        ],
+        "configuredVariableNames": [
+          "APPLE_TEAM_ID",
+          "APP_STORE_CONNECT_APP_ID",
+          "APP_STORE_CONNECT_INTERNAL_GROUP_ID"
+        ]
+      },
+      "storeBindings": {
+        "appleTeamId": "YSD6XK5CLU",
+        "appStoreConnectAppId": "6840323431",
+        "internalGroupId": "1e702440-4faa-4efc-98b1-50be7956056f"
+      },
+      "platforms": {
+        "android": {
+          "destination": "google-play-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "ANDROID_PLAY_UPLOAD_ALIAS",
+            "ANDROID_PLAY_UPLOAD_CERT_SHA256",
+            "ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64",
+            "ANDROID_PLAY_UPLOAD_KEY_PASSWORD",
+            "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
+          ],
+          "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Confirm internal-track processing for the exact package, version and build"
+          ]
+        },
+        "ios": {
+          "destination": "testflight-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "APPLE_DISTRIBUTION_CERT_SHA256",
+            "APPLE_DISTRIBUTION_P12_BASE64",
+            "APPLE_DISTRIBUTION_P12_PASSWORD",
+            "APPLE_PROVISIONING_PROFILE_BASE64",
+            "APP_STORE_CONNECT_ISSUER_ID",
+            "APP_STORE_CONNECT_KEY_ID",
+            "APP_STORE_CONNECT_PRIVATE_KEY"
+          ],
+          "blockers": [
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Complete the account owner's Apple API access/agreement step",
+            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
+            "Verify the existing app/internal group and provider processing for the exact candidate build"
+          ]
+        }
+      },
+      "qualificationNotes": [
+        "Stacked PR 91 corrects complete locked CocoaPods privacy aggregation and input custody without changing app/native/dependency source. It preserves the separately reviewed PR 89 integration baseline.",
+        "All 50 credential-free helper tests and resource-custody regressions passed. Published tree 763d8b74eba7cf7822d2dff3e5db28217d18f9e8 matches the reviewed local source.",
+        "The actual post-pods assertion is included in the existing unsigned archive job; the current exact-head native qualification remains pending. The parent integration has an observed iOS invoice failure; neither source has a complete accepted native matrix.",
+        "Existing Apple app/internal group records are verified. Signing, provider processing and installed-device acceptance remain separate.",
+        "The already existing ios (invoice) check is now explicitly required by the distribution contract; manual exact-main native qualification must include that suite.",
+        "Observed parent iOS invoice failure: https://github.com/DruHustle/smart-farmer/actions/runs/46166133787/job/141043947896 . Diagnosis is separate; no failing gate is skipped or relabelled successful.",
+        "Separate invoice-driver branch fix/ios-invoice-visible-navigation-20261128 is published at 47d9b0729abd7e8a4833c6cc0b403c34fa0dfb6e, tree 485b4f4d365ef65a94f5e8566b816e2380dfe124, above parent 08194e2: https://github.com/DruHustle/smart-farmer/compare/integrate/all-farmer-prs-20261128...fix/ios-invoice-visible-navigation-20261128 . It is not integrated and has no executed invoice pass.",
+        "The reviewed driver correction keeps full visibility and actual taps, with a manual-only invoice selector that rejects the Onesa diagnostic conflict before native jobs. All 73 local Python harness tests passed and independent review found no remaining blocker; targeted native qualification and the complete PR91 six-suite gate remain required."
+      ],
+      "integratedPipeline": null,
+      "reviewedSourceBaseline": {
+        "commit": "08194e2008ea771fa4932ea8b8d608f0562fad17",
+        "reviewUrl": "https://github.com/DruHustle/smart-farmer/pull/89",
+        "branch": "integrate/all-farmer-prs-20261128",
+        "scope": [
+          "Reviewed integration PR 89 incorporates the pipeline proposal, English native UI and concurrent product work",
+          "Complete native acceptance has not passed: the existing iOS invoice job 141043947896 failed in parent run 46166133787. Other matrix work and the separate follow-up remain unresolved; this baseline is not claimed qualified."
+        ]
+      }
+    },
+    {
+      "product": "smart-logistics",
+      "repository": "DruHustle/smart-logistics",
+      "mobilePath": "smart-logistics-frontend/mobile",
+      "framework": "expo",
+      "appId": "eu.onesa.logistics",
+      "generatedNative": true,
+      "workflow": ".github/workflows/mobile-internal-release.yml",
+      "config": ".github/mobile-release.json",
+      "source": {
+        "commit": "bfe00e8118b19f7689bf2bf585e0820f461640ec",
+        "reviewUrl": "https://github.com/DruHustle/smart-logistics/pull/66",
+        "baseBranch": "main"
+      },
+      "requiredChecks": [
+        "frontend",
+        "backend-node",
+        "backend-dotnet",
+        "release-boundaries",
+        "qualify-system / postgres-gateway",
+        "qualify-system / real-browser-workflows",
+        "android",
+        "ios"
+      ],
+      "environment": {
+        "name": "mobile-internal",
+        "allowedBranches": [
+          "main"
+        ],
+        "allowedTags": [],
+        "configuredSecretNames": [
+          "ANDROID_PLAY_UPLOAD_STORE_PASSWORD"
+        ],
+        "configuredVariableNames": [
+          "APPLE_TEAM_ID"
+        ]
+      },
+      "storeBindings": {
+        "appleTeamId": "YSD6XK5CLU",
+        "appStoreConnectAppId": null,
+        "internalGroupId": null
+      },
+      "platforms": {
+        "android": {
+          "destination": "google-play-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "ANDROID_PLAY_UPLOAD_ALIAS",
+            "ANDROID_PLAY_UPLOAD_CERT_SHA256",
+            "ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64",
+            "ANDROID_PLAY_UPLOAD_KEY_PASSWORD",
+            "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
+          ],
+          "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
+            "Pass every required product and native check at this exact main commit before an internal release",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Confirm internal-track processing for the exact package, version and build"
+          ]
+        },
+        "ios": {
+          "destination": "testflight-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "APPLE_DISTRIBUTION_CERT_SHA256",
+            "APPLE_DISTRIBUTION_P12_BASE64",
+            "APPLE_DISTRIBUTION_P12_PASSWORD",
+            "APPLE_PROVISIONING_PROFILE_BASE64",
+            "APP_STORE_CONNECT_APP_ID",
+            "APP_STORE_CONNECT_INTERNAL_GROUP_ID",
+            "APP_STORE_CONNECT_ISSUER_ID",
+            "APP_STORE_CONNECT_KEY_ID",
+            "APP_STORE_CONNECT_PRIVATE_KEY"
+          ],
+          "blockers": [
+            "Pass every required product and native check at this exact main commit before an internal release",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Complete the account owner's Apple API access/agreement step",
+            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
+            "Verify the existing app/internal group and provider processing for the exact candidate build"
+          ]
+        }
+      },
+      "qualificationNotes": [
+        "The baseline pipeline and its Play guard follow-up were both normally merged after their applicable checks passed. Protected main enforcement was used without override; current merged tree b86b5803ca6e1a9bb7431711f86618d0aeb0978d matches the reviewed follow-up.",
+        "The Play guard passed all 36 helper tests, release contract and workflow checks. No app/native/runtime source changed and no signed store release was dispatched.",
+        "Earlier main native qualification is retained under its original source. The final main source still needs the existing exact-source distribution gates and missing signing inputs."
+      ],
+      "integratedPipeline": {
+        "commit": "bfe00e8118b19f7689bf2bf585e0820f461640ec",
+        "reviewUrl": "https://github.com/DruHustle/smart-logistics/pull/66",
+        "branch": "main"
+      },
+      "reviewedSourceBaseline": {
+        "commit": "1afeb572cc8087839ef98a0fa68dc6a4f0972ea4",
+        "reviewUrl": "https://github.com/DruHustle/smart-logistics/pull/65",
+        "branch": "main",
+        "scope": [
+          "Existing unsigned native qualification run 46166183469 belongs to this earlier exact main commit from PR 65",
+          "The receipt is not relabelled as qualification of current main bfe00e8118b19f7689bf2bf585e0820f461640ec; the Play follow-up changes only four helper/workflow/docs files"
+        ]
+      }
+    },
+    {
+      "product": "smart-factory",
+      "repository": "DruHustle/smart-factory",
+      "mobilePath": "smart-factory-frontend/mobile",
+      "framework": "expo",
+      "appId": "eu.onesa.factory",
+      "generatedNative": true,
+      "workflow": ".github/workflows/mobile-internal-release.yml",
+      "config": ".github/mobile-release.json",
+      "source": {
+        "commit": "93bbeb9cfafb22e97dda926e387485bda59c9d34",
+        "reviewUrl": "https://github.com/DruHustle/smart-factory/pull/48",
+        "baseBranch": "main"
+      },
+      "requiredChecks": [
+        "Frontend type, unit and build checks",
+        "Backend tests and dependency audit",
+        "Gateway tests and firmware build",
+        "Build and Test",
+        "Unified workspace journeys",
+        "Visual navigation and overview",
+        "Full product experience journeys",
+        "Assistant, design system and infrastructure",
+        "Sidebar roles and responsive layout",
+        "Broker, evidence and restore contracts",
+        "AAS provisioning and command boundaries",
+        "NVIDIA library qualification",
+        "Feature coverage (onesa)",
+        "Feature coverage (resources)",
+        "bundle",
+        "contracts",
+        "Private infrastructure authorization and registration",
+        "Isolated browser (equipment)",
+        "Build and test core",
+        "Workspace browser journeys (workspace)",
+        "Overview graphics and operational report contents",
+        "Isolated browser (security)",
+        "Evidence-led browser (design-infrastructure)",
+        "Evidence-led browser (assistant)",
+        "CAD, factory contracts and layout navigation",
+        "Workspace browser journeys (integrations)",
+        "Isolated browser (public-demo)",
+        "renderer",
+        "render",
+        "android",
+        "ios"
+      ],
+      "environment": {
+        "name": "mobile-internal",
+        "allowedBranches": [
+          "main"
+        ],
+        "allowedTags": [],
+        "configuredSecretNames": [
+          "ANDROID_PLAY_UPLOAD_STORE_PASSWORD"
+        ],
+        "configuredVariableNames": [
+          "APPLE_TEAM_ID"
+        ]
+      },
+      "storeBindings": {
+        "appleTeamId": "YSD6XK5CLU",
+        "appStoreConnectAppId": null,
+        "internalGroupId": null
+      },
+      "platforms": {
+        "android": {
+          "destination": "google-play-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "ANDROID_PLAY_UPLOAD_ALIAS",
+            "ANDROID_PLAY_UPLOAD_CERT_SHA256",
+            "ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64",
+            "ANDROID_PLAY_UPLOAD_KEY_PASSWORD",
+            "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
+          ],
+          "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Confirm internal-track processing for the exact package, version and build"
+          ]
+        },
+        "ios": {
+          "destination": "testflight-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "APPLE_DISTRIBUTION_CERT_SHA256",
+            "APPLE_DISTRIBUTION_P12_BASE64",
+            "APPLE_DISTRIBUTION_P12_PASSWORD",
+            "APPLE_PROVISIONING_PROFILE_BASE64",
+            "APP_STORE_CONNECT_APP_ID",
+            "APP_STORE_CONNECT_INTERNAL_GROUP_ID",
+            "APP_STORE_CONNECT_ISSUER_ID",
+            "APP_STORE_CONNECT_KEY_ID",
+            "APP_STORE_CONNECT_PRIVATE_KEY"
+          ],
+          "blockers": [
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Complete the account owner's Apple API access/agreement step",
+            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
+            "Verify the existing app/internal group and provider processing for the exact candidate build"
+          ]
+        }
+      },
+      "qualificationNotes": [
+        "PR 48 was normally merged to protected main after all 31 applicable checks passed, without override. Only 12 CI/helper/docs files changed; product runtime and native source are preserved.",
+        "The reviewed Play guard passed all 36 credential-free helper tests. The exact observed Ubuntu mirror-host corrections passed all 23 focused dependency fixtures and the reported consolidation check.",
+        "Current main still requires its exact-source distribution gates and missing signing inputs; no store release was dispatched. Repository main Git deployment is disabled and frontend cutover remains manual-only."
+      ],
+      "integratedPipeline": {
+        "commit": "93bbeb9cfafb22e97dda926e387485bda59c9d34",
+        "reviewUrl": "https://github.com/DruHustle/smart-factory/pull/48",
+        "branch": "main"
+      },
+      "reviewedSourceBaseline": {
+        "commit": "a0ecc09bea3030ac21c0bdae6eb4b2857afd9798",
+        "reviewUrl": "https://github.com/DruHustle/smart-factory/pull/48",
+        "branch": "ci/internal-mobile-store-release-20261128",
+        "scope": [
+          "The exact PR head passed all 31 applicable checks; only the two store publication jobs and one failure-only diagnostic were correctly skipped",
+          "The normal protected-main merge retains identical tree 3e67450ac340dd7ee35d6973b4d516950bddab33. Fresh-main/native qualification is separate and no store/physical operation occurred"
+        ]
+      }
+    },
+    {
+      "product": "onesa-ai-platform",
+      "repository": "DruHustle/onesa-ai-platform",
+      "mobilePath": "onesa-ai-platform-frontend/apps/mobile",
+      "framework": "expo",
+      "appId": "eu.onesa.aiplatform",
+      "generatedNative": true,
+      "workflow": ".github/workflows/mobile-internal-release.yml",
+      "config": ".github/mobile-release.json",
+      "source": {
+        "commit": "ed796d442343578233d97aa3d256df00d2209b9d",
+        "reviewUrl": "https://github.com/DruHustle/onesa-ai-platform/pull/372",
+        "baseBranch": "dev"
+      },
+      "requiredChecks": [
+        "backend",
+        "browser",
+        "changes",
+        "ci-summary",
+        "containers",
+        "documentation",
+        "frontend",
+        "image-security (onesa-ai-platform-backend)",
+        "image-security (onesa-ai-platform-frontend)",
+        "pipeline-security / workflow-security",
+        "publication-hygiene",
+        "tls-acceptance",
+        "Native source and platform bundles",
+        "Android native debug build",
+        "iOS native unsigned simulator build"
+      ],
+      "environment": {
+        "name": "mobile-internal",
+        "allowedBranches": [
+          "main"
+        ],
+        "allowedTags": [],
+        "configuredSecretNames": [
+          "ANDROID_PLAY_UPLOAD_STORE_PASSWORD"
+        ],
+        "configuredVariableNames": [
+          "APPLE_TEAM_ID"
+        ]
+      },
+      "storeBindings": {
+        "appleTeamId": "YSD6XK5CLU",
+        "appStoreConnectAppId": null,
+        "internalGroupId": null
+      },
+      "platforms": {
+        "android": {
+          "destination": "google-play-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "ANDROID_PLAY_UPLOAD_ALIAS",
+            "ANDROID_PLAY_UPLOAD_CERT_SHA256",
+            "ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64",
+            "ANDROID_PLAY_UPLOAD_KEY_PASSWORD",
+            "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
+          ],
+          "blockers": [
+            "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Confirm internal-track processing for the exact package, version and build"
+          ]
+        },
+        "ios": {
+          "destination": "testflight-internal",
+          "decision": "BLOCKED",
+          "missingInputNames": [
+            "APPLE_DISTRIBUTION_CERT_SHA256",
+            "APPLE_DISTRIBUTION_P12_BASE64",
+            "APPLE_DISTRIBUTION_P12_PASSWORD",
+            "APPLE_PROVISIONING_PROFILE_BASE64",
+            "APP_STORE_CONNECT_APP_ID",
+            "APP_STORE_CONNECT_INTERNAL_GROUP_ID",
+            "APP_STORE_CONNECT_ISSUER_ID",
+            "APP_STORE_CONNECT_KEY_ID",
+            "APP_STORE_CONNECT_PRIVATE_KEY"
+          ],
+          "blockers": [
+            "Complete normal source integration and pass the required checks at the exact final main commit",
+            "Verify the exact signed candidate and its installed-device acceptance",
+            "Complete the account owner's Apple API access/agreement step",
+            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
+            "Verify the existing app/internal group and provider processing for the exact candidate build"
+          ]
+        }
+      },
+      "qualificationNotes": [
+        "The new candidate lives at apps/mobile and preserves the dev prototype identity eu.onesa.aiplatform; the earlier prototype is retained. Its native bridge remains gated until exact-source backend acceptance.",
+        "The shared release helper includes the reviewed Play Console observation and first-attempt guards, strict source/CI binding and pinned generated-template behavior; no signing or provider upload occurred.",
+        "The earlier 865a841e backend and Android debug checks passed; these receipts remain scoped to that earlier source. Current ed796d44 checks are pending. Native source/bundles, Android/iOS compile and the remaining protected product checks are independently required before normal dev-to-staging-to-main promotion.",
+        "The current source corrects the generator-owned schema documentation omission. Exact-source release config, native package and Expo identities were read at ed796d44 and remain equal to the previous candidate."
+      ],
+      "integratedPipeline": null,
+      "reviewedSourceBaseline": {
+        "commit": "865a841ee74f28720326cbfa749a6c42283da479",
+        "reviewUrl": "https://github.com/DruHustle/onesa-ai-platform/pull/372",
+        "branch": "feature/native-ai-project-20261128",
+        "scope": [
+          "Backend and Android debug checks passed at this exact earlier PR head",
+          "Later ed796d442343578233d97aa3d256df00d2209b9d corrects only generator-owned SCHEMA.md and database.mmd; its new-head checks remain pending and earlier success is not relabelled"
+        ]
+      }
+    }
+  ]
+}
