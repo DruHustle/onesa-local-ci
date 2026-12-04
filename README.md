@@ -1,5 +1,5 @@
 # onesa-local-ci
-Public repository for credential-free GitHub-hosted CI. The historical trusted local-runner workflow is **disabled for public-controller use**: its private-repository condition must not be relaxed, and the Mac self-hosted runner must never be registered to this public repository.
+Private controller for the owner-operated ARM64 runner and credential-free GitHub-hosted CI. The trusted local-runner job requires an owner dispatch on the private controller's default branch. If the repository is made public, stop the runner and remove its registration before the visibility change.
 
 The `Public hosted CI` workflow runs isolated Python regression tests on GitHub-hosted Ubuntu without repository secrets or self-hosted runners.
 
@@ -8,11 +8,9 @@ The `Public hosted CI` workflow runs isolated Python regression tests on GitHub-
 `release/portfolio-gates-current.json` is the current release-gate input checked by the `Portfolio release matrix` workflow and its regressions. The dated `release/portfolio-gates-20261115.json` remains a historical baseline, not the live qualification decision. Current records may include independently checked source/deployment metadata, but **NO-GO must remain NO-GO** until product-level authorization, real customer workflows, site/payment acceptance, and native installation evidence are actually observed. No runner, release gate, or status is authorized to manufacture GO from a READY deployment or passing synthetic CI.
 
 
-## Historical local-runner instructions — not authorized on this public repository
-
-**Do not run the bootstrap against this public controller.** It deliberately rejects public visibility. These instructions are retained for reference only and require a separately authorized private controller before use.
-
 ## Set up the local runner
+
+Verify the repository is private before provisioning or resuming the runner. The bootstrap checks repository visibility and refuses public controllers.
 
 On the intended Apple Silicon Mac, install Lima and GitHub CLI and authenticate `gh` as the repository owner on github.com. Run as your regular macOS user with Python 3.9 or later. A fresh guest needs network access to Ubuntu and GitHub plus capacity for four virtual CPUs, 6 GiB RAM, and its virtual disk.
 
@@ -41,9 +39,9 @@ An optional `-f run_local=false` dispatch runs the documentation and appearance 
 ## Verify the actual local runner (owner Mac only)
 
 A successful GitHub-hosted regression is **not** proof that the Mac runner is online.
-After the controller becomes private and the owner completes the reviewed bootstrap,
-check the Mac's dedicated Lima guest and remote registration with the non-mutating
-doctor. Obtain the ID from a *new* trusted local dispatch shown above.
+After the owner completes the reviewed bootstrap on the private controller, use
+the doctor to check the Mac's dedicated Lima guest and remote registration.
+Obtain the ID from a new trusted local dispatch shown above.
 
 ```sh
 python3 infra/local-runner/doctor.py --run-id RUN_ID
@@ -57,8 +55,8 @@ matching guest runner ID/labels, plus a successful owner-triggered local workflo
 run on that same runner within the last two hours. It reads run-attempt-scoped
 job evidence to reject stale, skipped, hosted, or wrong-runner receipts. It does
 **not** register or restart the runner, launch a workflow, or expose credentials.
-Do not interpret historical green runs or this public repository's GitHub-hosted
-CI as current local-runner certification.
+Use the verified local job's exact source revision and timestamp when reporting
+runner readiness.
 
 ## Local runner trust boundary
 
