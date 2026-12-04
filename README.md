@@ -1,5 +1,5 @@
 # onesa-local-ci
-Private controller for the owner-operated ARM64 runner and credential-free GitHub-hosted CI. The trusted local-runner job requires this repository to be private. If the repository is made public, stop the runner and remove its registration before the visibility change.
+Private controller for the owner-operated ARM64 runner and credential-free GitHub-hosted CI. The trusted local-runner job requires an owner dispatch on the private controller's default branch. If the repository is made public, stop the runner and remove its registration before the visibility change.
 
 The `Public hosted CI` workflow runs isolated Python regression tests on GitHub-hosted Ubuntu without repository secrets or self-hosted runners.
 
@@ -55,8 +55,8 @@ matching guest runner ID/labels, plus a successful owner-triggered local workflo
 run on that same runner within the last two hours. It reads run-attempt-scoped
 job evidence to reject stale, skipped, hosted, or wrong-runner receipts. It does
 **not** register or restart the runner, launch a workflow, or expose credentials.
-Use the current registration and trusted local dispatch as evidence of local
-runner health.
+Use the verified local job's exact source revision and timestamp when reporting
+runner readiness.
 
 ## Local runner trust boundary
 
