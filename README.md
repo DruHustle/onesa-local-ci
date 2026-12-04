@@ -1,5 +1,5 @@
 # onesa-local-ci
-Private repository for Onesa CI and release verification. The trusted Portal workflow runs on the owner-reviewed ARM64 runner only after an owner dispatch on the private controller's default branch. The public product repositories use GitHub-hosted checks.
+Private controller for the owner-operated ARM64 runner and credential-free GitHub-hosted CI. The trusted local-runner job requires an owner dispatch on the private controller's default branch. If the repository is made public, stop the runner and remove its registration before the visibility change.
 
 The `Public hosted CI` workflow runs isolated Python regression tests on GitHub-hosted Ubuntu without repository secrets or self-hosted runners.
 
@@ -9,6 +9,8 @@ The `Public hosted CI` workflow runs isolated Python regression tests on GitHub-
 
 
 ## Set up the local runner
+
+Verify the repository is private before provisioning or resuming the runner. The bootstrap checks repository visibility and refuses public controllers.
 
 On the intended Apple Silicon Mac, install Lima and GitHub CLI and authenticate `gh` as the repository owner on github.com. Run as your regular macOS user with Python 3.9 or later. A fresh guest needs network access to Ubuntu and GitHub plus capacity for four virtual CPUs, 6 GiB RAM, and its virtual disk.
 
@@ -37,9 +39,9 @@ An optional `-f run_local=false` dispatch runs the documentation and appearance 
 ## Verify the actual local runner (owner Mac only)
 
 A successful GitHub-hosted regression is **not** proof that the Mac runner is online.
-After the owner completes the reviewed bootstrap, check the Mac's dedicated Lima
-guest and remote registration with the read-only doctor. Obtain the ID from a new
-trusted local dispatch shown above.
+After the owner completes the reviewed bootstrap on the private controller, use
+the doctor to check the Mac's dedicated Lima guest and remote registration.
+Obtain the ID from a new trusted local dispatch shown above.
 
 ```sh
 python3 infra/local-runner/doctor.py --run-id RUN_ID
@@ -53,7 +55,7 @@ matching guest runner ID/labels, plus a successful owner-triggered local workflo
 run on that same runner within the last two hours. It reads run-attempt-scoped
 job evidence to reject stale, skipped, hosted, or wrong-runner receipts. It does
 **not** register or restart the runner, launch a workflow, or expose credentials.
-Use the exact revision and timestamp from the verified local job when reporting
+Use the verified local job's exact source revision and timestamp when reporting
 runner readiness.
 
 ## Local runner trust boundary
