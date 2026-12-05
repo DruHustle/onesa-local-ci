@@ -146,7 +146,8 @@ for v in 17 21; do
 done
 j17=$HOME/jdks/17/Contents/Home j21=$HOME/jdks/21/Contents/Home sdk=$HOME/Library/Android/sdk
 printf '%s\n' LANG=en_US.UTF-8 "ANDROID_HOME=$sdk" "ANDROID_SDK_ROOT=$sdk" "JAVA_HOME=$j17" \
-  "JAVA_HOME_17_X64=$j17" "JAVA_HOME_17_arm64=$j17" "JAVA_HOME_21_X64=$j21" "JAVA_HOME_21_arm64=$j21" > "$repo/.env"
+  "JAVA_HOME_17_X64=$j17" "JAVA_HOME_17_arm64=$j17" "JAVA_HOME_21_X64=$j21" "JAVA_HOME_21_arm64=$j21" \
+  "AGENT_TOOLSDIRECTORY=$HOME/hostedtoolcache" > "$repo/.env"  # setup-python otherwise installs into /Users/runner
 # Jobs moved from Ubuntu call GNU checksum/timeout options (sha256sum --check, base64 -w0).
 mkdir -p "$HOME/ci-bin"
 for t in sha1sum sha256sum sha512sum timeout base64; do

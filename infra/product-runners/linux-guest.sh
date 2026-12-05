@@ -242,6 +242,13 @@ PY
   chown "$account:$account" "$dir/.env"
   # GitHub's service wrapper starts its supervisor relative to the runner root.
   (cd "$dir" && runuser -u "$account" -- sh -eu -c 'cmp -s bin/runsvc.sh runsvc.sh || install -m 0755 bin/runsvc.sh runsvc.sh')
+  # Engine data from before the per-repository containerd refers to content it no longer has.
+  if [[ ! -f "/var/lib/docker-ci/$repo/.onesa-containerd" ]] && ! systemctl is-active --quiet "onesa-runner@$repo.service"; then
+    systemctl stop "onesa-dockerd@$repo.service" 2>/dev/null || true
+    rm -rf "/var/lib/docker-ci/$repo"
+    install -d -m 0710 "/var/lib/docker-ci/$repo"
+    touch "/var/lib/docker-ci/$repo/.onesa-containerd"
+  fi
   systemctl enable "onesa-containerd@$repo.service" "onesa-dockerd@$repo.service" "onesa-runner@$repo.service" >/dev/null 2>&1
   systemctl start "onesa-dockerd@$repo.service"
   # Moving an existing runner into its namespace restarts it, which ends a running job;
