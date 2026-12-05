@@ -18,7 +18,7 @@ python3 infra/product-runners/runners.py all      # every repository with workfl
 python3 infra/product-runners/runners.py status
 ```
 
-`mac-account.sh` creates the passwordless, hidden `onesa-ci` account in its own group, makes the owner's home `750`, lets the owner run commands as `onesa-ci`, copies the owner's Android SDK, and installs the `eu.onesa.ci-runners` LaunchDaemon that keeps every configured runner in `~onesa-ci/runners` running. `actions/setup-python` installs macOS Python with `sudo installer`, which `onesa-ci` cannot run, so `mac-python.sh` installs the same builds into its tool cache ahead of time; a job asking for a version that is not installed fails. `runners.py` is safe to rerun; it refuses to replace a registration that does not match this Mac.
+`mac-account.sh` creates the passwordless, hidden `onesa-ci` account in its own group, makes the owner's home `750`, lets the owner run commands as `onesa-ci`, copies the owner's Android SDK, and installs the `eu.onesa.ci-runners` LaunchDaemon that keeps every configured runner in `~onesa-ci/runners` running. `actions/setup-python` installs macOS Python with `sudo installer`, which `onesa-ci` cannot run, so `mac-python.sh` installs the same builds into its tool cache ahead of time (and links `/Users/runner/hostedtoolcache`, the path setup-python always uses on macOS, to it); a job asking for a version that is not installed fails. `runners.py` is safe to rerun; it refuses to replace a registration that does not match this Mac.
 
 ## Selecting the runners in a repository
 
