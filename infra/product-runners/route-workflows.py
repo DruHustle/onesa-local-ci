@@ -53,16 +53,20 @@ def route(path):
             if not m or len(m.group(1)) - len(m.group(1).lstrip()) != 4:
                 continue
             label = m.group(2).strip('\'"')
-            if 'vars.ONESA_' in lines[i]:
+            routed = re.fullmatch(r"\$\{\{ fromJSON\(!github\.event\.pull_request\.head\.repo\.fork && vars\.ONESA_(LINUX|ANDROID|MAC)_RUNNER \|\| '\"([^\"]+)\"'\) \}\}", m.group(2))
+            if routed:
+                label = routed.group(2)  # already routed: re-check the kind below
+            elif 'vars.ONESA_' in lines[i]:
                 break
             if LINUX.match(label):
-                android = ANDROID_NAME.search(key + ' ' + (name.group(1) if name else '')) or (
-                    'setup-java' in body and ANDROID_BODY.search(body))
+                android = ANDROID_NAME.search(key + ' ' + (name.group(1) if name else '')) or ANDROID_BODY.search(body)
                 kind = 'ANDROID' if android else 'LINUX'
             elif MAC.match(label):
                 kind = 'MAC'
             else:
                 review.append(f'{path.name}:{i + 1} {key}: {lines[i].strip()}')
+                break
+            if routed and routed.group(1) == kind:
                 break
             lines[i] = m.group(1) + selector(kind, label) + (' ' + m.group(3) if m.group(3) else '')
             changes.append(f'{path.name}:{i + 1} {key}: {label} -> {kind}')

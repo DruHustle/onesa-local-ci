@@ -131,8 +131,28 @@ if [[ ! -f "$repo/.runner" ]]; then
   (cd "$repo" && ACTIONS_RUNNER_INPUT_TOKEN=$token ./config.sh --unattended --url "https://github.com/DruHustle/$repo" \
     --name "$name" --labels onesa-mac --work _work >/dev/null)
 fi
-printf 'LANG=en_US.UTF-8\nANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\n' "$HOME/Library/Android/sdk" "$HOME/Library/Android/sdk" > "$repo/.env"
-printf '%s\n' /opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin > "$repo/.path"
+# Temurin JDKs under the names GitHub's images export (JAVA_HOME_17_X64, ...), shared by all runners.
+for v in 17 21; do
+  if [[ ! -x "$HOME/jdks/$v/Contents/Home/bin/java" ]]; then
+    meta=$(curl --fail --silent --show-error --proto '=https' "https://api.adoptium.net/v3/assets/latest/$v/hotspot?os=mac&architecture=aarch64&image_type=jdk&vendor=eclipse")
+    read -r url sum < <(/usr/bin/python3 -c 'import json,sys; p=json.load(sys.stdin)[0]["binary"]["package"]; print(p["link"], p["checksum"])' <<< "$meta")
+    mkdir -p "$HOME/jdks/.part"
+    curl --fail --silent --show-error --location --proto '=https' -o "$HOME/jdks/.part/$v.tar.gz" "$url"
+    printf '%s  %s\n' "$sum" "$HOME/jdks/.part/$v.tar.gz" | shasum -a 256 -c -s
+    rm -rf "$HOME/jdks/.part/$v" && mkdir "$HOME/jdks/.part/$v"
+    tar -xzf "$HOME/jdks/.part/$v.tar.gz" -C "$HOME/jdks/.part/$v" --strip-components 1
+    rm -rf "$HOME/jdks/$v" && mv "$HOME/jdks/.part/$v" "$HOME/jdks/$v" && rm -f "$HOME/jdks/.part/$v.tar.gz"
+  fi
+done
+j17=$HOME/jdks/17/Contents/Home j21=$HOME/jdks/21/Contents/Home sdk=$HOME/Library/Android/sdk
+printf '%s\n' LANG=en_US.UTF-8 "ANDROID_HOME=$sdk" "ANDROID_SDK_ROOT=$sdk" "JAVA_HOME=$j17" \
+  "JAVA_HOME_17_X64=$j17" "JAVA_HOME_17_arm64=$j17" "JAVA_HOME_21_X64=$j21" "JAVA_HOME_21_arm64=$j21" > "$repo/.env"
+# Jobs moved from Ubuntu call GNU checksum/timeout options (sha256sum --check, base64 -w0).
+mkdir -p "$HOME/ci-bin"
+for t in sha1sum sha256sum sha512sum timeout base64; do
+  [[ -x /opt/homebrew/bin/g$t ]] && ln -sfn "/opt/homebrew/bin/g$t" "$HOME/ci-bin/$t"
+done
+printf '%s\n' "$HOME/ci-bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" > "$repo/.path"
 '''
 
 
