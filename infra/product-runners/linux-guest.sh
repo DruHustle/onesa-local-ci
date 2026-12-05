@@ -38,8 +38,13 @@ provision() {
     build-essential pkg-config python3 python3-pip python3-venv sqlite3 \
     libicu74 libssl3t64 liblttng-ust1t64 \
     docker.io docker-compose-v2 docker-buildx \
-    iproute2 iptables nftables util-linux postgresql-client gh sudo locales tzdata \
+    iproute2 iptables nftables util-linux postgresql-client gh sudo locales tzdata chrony \
     openjdk-17-jdk-headless openjdk-21-jdk-headless >/dev/null
+  # The VM's clock lags after the Mac sleeps; runner tokens then look expired and
+  # jobs are abandoned. Let chrony step the clock whenever it is more than 1s off.
+  install -d /etc/chrony/conf.d
+  echo 'makestep 1 -1' > /etc/chrony/conf.d/onesa-ci-step.conf
+  systemctl enable --now chrony >/dev/null 2>&1 && systemctl restart chrony
   if ! swapon --show=NAME --noheadings | grep -qx /swapfile; then
     [[ -f /swapfile ]] || { fallocate -l 8G /swapfile; chmod 0600 /swapfile; mkswap /swapfile >/dev/null; }
     swapon /swapfile
