@@ -13,11 +13,12 @@ A personal account can only register runners per repository, so every repository
 
 ```sh
 sudo bash infra/product-runners/mac-account.sh    # once, as the owner (admin password)
+sudo bash infra/product-runners/mac-python.sh     # Python 3.11-3.13 for setup-python (rerun to add versions)
 python3 infra/product-runners/runners.py all      # every repository with workflows
 python3 infra/product-runners/runners.py status
 ```
 
-`mac-account.sh` creates the passwordless, hidden `onesa-ci` account in its own group, makes the owner's home `750`, lets the owner run commands as `onesa-ci`, copies the owner's Android SDK, and installs the `eu.onesa.ci-runners` LaunchDaemon that keeps every configured runner in `~onesa-ci/runners` running. `runners.py` is safe to rerun; it refuses to replace a registration that does not match this Mac.
+`mac-account.sh` creates the passwordless, hidden `onesa-ci` account in its own group, makes the owner's home `750`, lets the owner run commands as `onesa-ci`, copies the owner's Android SDK, and installs the `eu.onesa.ci-runners` LaunchDaemon that keeps every configured runner in `~onesa-ci/runners` running. `actions/setup-python` installs macOS Python with `sudo installer`, which `onesa-ci` cannot run, so `mac-python.sh` installs the same builds into its tool cache ahead of time; a job asking for a version that is not installed fails. `runners.py` is safe to rerun; it refuses to replace a registration that does not match this Mac.
 
 ## Selecting the runners in a repository
 
