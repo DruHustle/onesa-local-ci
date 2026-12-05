@@ -36,8 +36,8 @@ SKIP = {'onesa-local-ci'}  # has its own dedicated runner (infra/local-runner)
 GUEST_SCRIPT = '/run/onesa-product-runner'
 
 
-def run(*args, data=None, capture=False):
-    return subprocess.run(args, input=data, stdout=subprocess.PIPE if capture else None, check=True).stdout
+def run(*args, data=None, capture=False, cwd=None):
+    return subprocess.run(args, input=data, stdout=subprocess.PIPE if capture else None, check=True, cwd=cwd).stdout
 
 
 def api(path, method='GET'):
@@ -137,7 +137,8 @@ printf '%s\n' /opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin > "
 
 
 def as_ci(*args, **kwargs):
-    return run('sudo', '-n', '-u', MAC_ACCOUNT, '-H', *args, **kwargs)
+    # The owner's home is closed to onesa-ci; start from / to avoid getcwd errors.
+    return run('sudo', '-n', '-u', MAC_ACCOUNT, '-H', *args, cwd='/', **kwargs)
 
 
 def mac(repos):
