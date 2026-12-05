@@ -21,7 +21,10 @@ while true; do
     [[ -f "$repo/.runner" && ! -f "$repo/.disabled" ]] || continue
     pid=$(cat ".pids/$repo" 2>/dev/null)
     if [[ -z "$pid" ]] || ! kill -0 "$pid" 2>/dev/null; then
-      (cd "$repo" && exec ./run.sh >> "../.logs/$repo.log" 2>&1) &
+      # GitHub's service wrapper applies .path; .env is exported here as well, as svc.sh does.
+      (cd "$repo" && { cmp -s bin/runsvc.sh runsvc.sh || install -m 0755 bin/runsvc.sh runsvc.sh; } &&
+        set -a && { [[ ! -f .env ]] || . ./.env; } && set +a &&
+        exec ./runsvc.sh >> "../.logs/$repo.log" 2>&1) &
       echo $! > ".pids/$repo"
       echo "$(date -u +%FT%TZ) started $repo ($!)"
     fi
