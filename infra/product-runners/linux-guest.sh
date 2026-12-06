@@ -42,8 +42,10 @@ provision() {
     openjdk-17-jdk-headless openjdk-21-jdk-headless >/dev/null
   # The VM's clock lags after the Mac sleeps; runner tokens then look expired and
   # jobs are abandoned. Let chrony step the clock whenever it is more than 1s off.
-  install -d /etc/chrony/conf.d
-  echo 'makestep 1 -1' > /etc/chrony/conf.d/onesa-ci-step.conf
+  # Ubuntu's chrony.conf ends with "makestep 1 3", which overrides conf.d and only
+  # steps during the first three updates, so change that line itself.
+  sed -i 's/^makestep .*/makestep 1 -1/' /etc/chrony/chrony.conf
+  rm -f /etc/chrony/conf.d/onesa-ci-step.conf
   systemctl enable --now chrony >/dev/null 2>&1 && systemctl restart chrony
   if ! swapon --show=NAME --noheadings | grep -qx /swapfile; then
     [[ -f /swapfile ]] || { fallocate -l 8G /swapfile; chmod 0600 /swapfile; mkswap /swapfile >/dev/null; }
