@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-13T01:04:28Z",
+  "observedAt": "2026-12-13T01:07:16Z",
   "purpose": "Eight replacement app identifiers. Store and signing inputs require new verification. All internal releases remain blocked.",
   "products": [
     {
@@ -401,7 +401,7 @@
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "3531c71e1e205dcb3ce1cab3775c53cd9e084ebb",
+        "commit": "23e796b235f0112f09a8dff53d2f336806f0e4f9",
         "reviewUrl": "https://github.com/DruHustle/smart-farmer/pull/127",
         "baseBranch": "main"
       },
