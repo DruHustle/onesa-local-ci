@@ -127,7 +127,22 @@ class MobilePipelineRegistry(unittest.TestCase):
             return {field:row[field] for field in ("repository", "mobilePath", "framework", "appId", "generatedNative", "requiredChecks")}
         if path.endswith("package.json"):
             return {"dependencies": {key:"synthetic" for key in ("expo", "react-native", "@capacitor/android", "@capacitor/ios")}}
-        return {"expo": {"ios": {"bundleIdentifier":row["appId"]}, "android": {"package":row["appId"]}}}
+        return {"expo": {"name": "Onesa AI" if row["product"] == "onesa-ai-platform" else "Other",
+                         "ios": {"bundleIdentifier":row["appId"]}, "android": {"package":row["appId"]}}}
+
+    def test_onesa_ai_uses_its_approved_app_id_and_display_name(self):
+        row = next(item for item in self.document["products"] if item["product"] == "onesa-ai-platform")
+        self.assertEqual(row["appId"], "onesa.ai")
+        self.assertEqual(gate.verify_sources(self.document, self.source), [])
+        for field in ("name", "ios", "android"):
+            def renamed(repository, path, sha):
+                doc = self.source(repository, path, sha)
+                if repository == row["repository"] and path.endswith("/app.json"):
+                    doc["expo"][field] = "Other" if field == "name" else {}
+                return doc
+            with self.subTest(field=field):
+                self.assertTrue(any("onesa-ai-platform" in error
+                                    for error in gate.verify_sources(self.document, renamed)))
 
     def test_native_sources_are_verified_at_recorded_sha_without_credentials(self):
         self.assertEqual(gate.verify_sources(self.document, self.source), [])

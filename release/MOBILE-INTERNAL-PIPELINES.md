@@ -1,12 +1,14 @@
 # Mobile internal distribution inventory
 
-`mobile-pipelines-current.json` records the eight authorized native products at
-its `observedAt` timestamp of 28 November 2026. It preserves the package identities,
-reviewed candidates, product-owned release entry points and protected-input names
-observed then. Use the current portfolio record and exact product receipts for
-later release evidence. Each repository owns its own build,
-signing, upload and recovery implementation; this controller does not dispatch a
-release or accept signing credentials.
+`mobile-pipelines-current.json` records the eight mobile products. The
+28 November 2026 baseline remains in place for seven products. Only the
+Onesa AI row was refreshed on 13 December 2026. Use the
+[current mobile register](https://github.com/DruHustle/onesa-readiness/blob/main/mobile/README.md)
+for store names and identifiers. Historical package IDs such as Onesa
+Mobile's preview ID are for source verification only.
+
+Each product repository owns its build, signing, upload and recovery.
+This controller cannot dispatch a release or accept signing credentials.
 
 `source` identifies the latest recorded review candidate or resulting merged
 source. `integratedPipeline` separately records a normal merge with its explicit
@@ -24,7 +26,7 @@ NO-GO decisions remain authoritative and unchanged. A pipeline PR, generated nat
 project, successful synthetic test, deployed web service or stored keystore password
 does not establish signed-device acceptance or store distribution readiness.
 
-## Canonical source
+## Recorded source identities
 
 | Product | Native source | App identity |
 | --- | --- | --- |
@@ -35,11 +37,11 @@ does not establish signed-device acceptance or store distribution readiness.
 | Smart Farmer | `smart-farmer-frontend/mobile` | `eu.onesa.smartfarmer` |
 | Smart Logistics | `smart-logistics-frontend/mobile` | `eu.onesa.logistics` |
 | Smart Factory | `smart-factory-frontend/mobile` | `eu.onesa.factory` |
-| Onesa AI Platform | `onesa-ai-platform-frontend/apps/mobile` | `eu.onesa.aiplatform` |
+| Onesa AI | `onesa-ai-platform-frontend/apps/mobile` | `onesa.ai` |
 
 Robot preserves its existing development-branch native operator app, managed Onesa
 sign-in, MFA, ownership, foreground supervision and independently verified Stop.
-AI's new native source preserves its existing product app identity. Both products
+Onesa AI uses `onesa.ai` on both mobile platforms. Both products
 follow their dev → staging → main process. Web-only products, the retired
 consolidated repository, `portfolio` and `du-platform` are outside this mobile
 inventory. No wrapper or new app identity is invented for them.
@@ -124,10 +126,10 @@ conflicting Onesa diagnostics rejected before native work. It is not integrated
 and has no executed invoice pass; the canonical helper source stays at PR 91
 `c51eb675b93c6705548fc708eaf5576301d3fe5b`, with the full six-suite requirement.
 
-AI's current candidate `ed796d442343578233d97aa3d256df00d2209b9d` corrects only
-generator-owned schema documentation. Earlier backend and Android successes remain
-bound to `865a841ee74f28720326cbfa749a6c42283da479`; new-head checks are pending.
-The three exact-source native contract files were re-read and remain unchanged.
+The Onesa AI release checks compare the native display name, Android package
+and iOS bundle identifier with the approved values. Earlier test results apply
+only to their recorded source. Store enrollment, new signing profiles and
+installed sign-in tests must match the new identifier.
 
 Robot's local backend run recorded 445 passing cases and one unchanged Unix-socket
 test denied by the executor with EPERM. Its exact final review head then passed all

@@ -14,7 +14,7 @@
 | Smart Logistics | Vercel READY at main; factory/logistics domains independently verified | NOT TESTED: dispatch, shipment, POD, tenant ACL | Verify native targets and signed builds | NO-GO |
 | Smart Factory | Vercel READY at main; domain verified | NOT TESTED: real Node-RED → Agent → broker → telemetry | Verify native targets and industrial safety | NO-GO |
 | Onesa Mobile | Vercel READY at main | NOT TESTED: customer/pilot flows; commercial carrier not commissioned | Signed native and provider contract unknown | NO-GO |
-| Onesa AI Platform | Vercel READY on main; Work/Plugins merged to dev only | NOT TESTED: real provider, agent tool ACL and source-bound staging | Verify native targets | NO-GO |
+| Onesa AI | Vercel READY on main; Work/Plugins merged to dev only | NOT TESTED: real provider, agent tool ACL and source-bound staging | Verify native targets | NO-GO |
 | Onesa Drone | Vercel READY at main | NOT TESTED: supervised software missions and safety | iOS callback; no authorized physical flight | NO-GO |
 | Onesa Robot | Vercel READY at main | NOT TESTED: operator/e-stop and data isolation | Verify native clients; no physical actuation | NO-GO |
 | Onesa Local CI | Source gate update [#17](https://github.com/DruHustle/onesa-local-ci/pull/17) merged with PASS | Full cross-repository end-to-end and local Mac runner NOT TESTED | Controller only; public privileged runner forbidden | NO-GO as portfolio qualification |
@@ -22,7 +22,7 @@
 
 ## Concrete changes completed
 
-1. [Onesa AI Platform PR #353](https://github.com/DruHustle/onesa-ai-platform/pull/353): bounded Work/Plugins source integrated to **dev** as `b3f4bfb9f4e2e6ce00f920a73adc35fb4567e938` after eleven successful PR-head jobs. Production promotion **not** claimed.
+1. [Onesa AI PR #353](https://github.com/DruHustle/onesa-ai-platform/pull/353): bounded Work/Plugins source integrated to **dev** as `b3f4bfb9f4e2e6ce00f920a73adc35fb4567e938` after eleven successful PR-head jobs. Production promotion **not** claimed.
 2. [Onesa Local CI PR #17](https://github.com/DruHustle/onesa-local-ci/pull/17): corrected active fail-closed release matrix integrated to **main** as `abb659e1ab6cf098907cb144d9add57f839ef421` with passing hosted `validate` job.
 3. Read-only Vercel source/alias qualification for all eleven frontend projects, protected Cloudflare DNS/Tunnel configuration and Portal Identity origin comparison. Findings recorded on [PasoFi #144](https://github.com/DruHustle/pasofi/issues/144) and [Identity #30](https://github.com/DruHustle/onesa-identity/issues/30). No production configuration changed.
 

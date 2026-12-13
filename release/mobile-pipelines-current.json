@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "observedAt": "2026-11-28T17:33:25Z",
-  "purpose": "Inventory and blockers only; no release or portfolio approval",
+  "observedAt": "2026-12-13T00:41:30Z",
+  "purpose": "Onesa AI source refreshed on 13 December 2026. Other source records and environment observations are from 28 November 2026. Distribution remains blocked.",
   "products": [
     {
       "product": "onesa-mobile",
@@ -739,14 +739,14 @@
       "repository": "DruHustle/onesa-ai-platform",
       "mobilePath": "onesa-ai-platform-frontend/apps/mobile",
       "framework": "expo",
-      "appId": "eu.onesa.aiplatform",
+      "appId": "onesa.ai",
       "generatedNative": true,
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "ed796d442343578233d97aa3d256df00d2209b9d",
-        "reviewUrl": "https://github.com/DruHustle/onesa-ai-platform/pull/372",
-        "baseBranch": "dev"
+        "commit": "6017a26cd59236bd96c3b4f7975468579170c102",
+        "baseBranch": "dev",
+        "reviewUrl": "https://github.com/DruHustle/onesa-ai-platform/pull/414"
       },
       "requiredChecks": [
         "backend",
@@ -826,10 +826,9 @@
         }
       },
       "qualificationNotes": [
-        "The new candidate lives at apps/mobile and preserves the dev prototype identity eu.onesa.aiplatform; the earlier prototype is retained. Its native bridge remains gated until exact-source backend acceptance.",
-        "The shared release helper includes the reviewed Play Console observation and first-attempt guards, strict source/CI binding and pinned generated-template behavior; no signing or provider upload occurred.",
-        "The earlier 865a841e backend and Android debug checks passed; these receipts remain scoped to that earlier source. Current ed796d44 checks are pending. Native source/bundles, Android/iOS compile and the remaining protected product checks are independently required before normal dev-to-staging-to-main promotion.",
-        "The current source corrects the generator-owned schema documentation omission. Exact-source release config, native package and Expo identities were read at ed796d44 and remain equal to the previous candidate."
+        "Onesa AI uses onesa.ai on iOS and Android. The native app remains in apps/mobile.",
+        "Verify the bundle and package identifiers, sign-in callbacks, app links and signing profiles against the new identity before distribution.",
+        "Earlier build and test receipts apply only to the revisions listed in the historical baseline. This record grants no store or deployment approval."
       ],
       "integratedPipeline": null,
       "reviewedSourceBaseline": {

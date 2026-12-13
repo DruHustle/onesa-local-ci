@@ -18,7 +18,7 @@ PROJECTS = {
     "smart-farmer": ("smart-farmer-frontend/mobile", "expo", "eu.onesa.smartfarmer"),
     "smart-logistics": ("smart-logistics-frontend/mobile", "expo", "eu.onesa.logistics"),
     "smart-factory": ("smart-factory-frontend/mobile", "expo", "eu.onesa.factory"),
-    "onesa-ai-platform": ("onesa-ai-platform-frontend/apps/mobile", "expo", "eu.onesa.aiplatform"),
+    "onesa-ai-platform": ("onesa-ai-platform-frontend/apps/mobile", "expo", "onesa.ai"),
 }
 SECRETS = {
     "android": {"ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64", "ANDROID_PLAY_UPLOAD_STORE_PASSWORD",
@@ -196,6 +196,8 @@ def verify_sources(document, fetch=read_source):
                 raise ValueError("Native dependency source is missing")
             if row["framework"] == "expo":
                 app = fetch(repository, row["mobilePath"] + "/app.json", sha).get("expo", {})
+                if name == "onesa-ai-platform" and app.get("name") != "Onesa AI":
+                    raise ValueError("Onesa AI display name differs")
                 if app.get("ios", {}).get("bundleIdentifier") != row["appId"] or app.get("android", {}).get("package") != row["appId"]:
                     raise ValueError("Native platform identity differs")
         except (ValueError, KeyError, TypeError, AttributeError):
