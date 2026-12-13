@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-13T00:41:30Z",
+  "observedAt": "2026-12-13T00:50:41Z",
   "purpose": "Onesa AI source refreshed on 13 December 2026. Other source records and environment observations are from 28 November 2026. Distribution remains blocked.",
   "products": [
     {
@@ -739,12 +739,12 @@
       "repository": "DruHustle/onesa-ai-platform",
       "mobilePath": "onesa-ai-platform-frontend/apps/mobile",
       "framework": "expo",
-      "appId": "onesa.ai",
+      "appId": "eu.onesa.ai",
       "generatedNative": true,
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "6017a26cd59236bd96c3b4f7975468579170c102",
+        "commit": "7d0ff046c810e1ca830178257950af6c2d748daa",
         "baseBranch": "dev",
         "reviewUrl": "https://github.com/DruHustle/onesa-ai-platform/pull/414"
       },
@@ -826,7 +826,7 @@
         }
       },
       "qualificationNotes": [
-        "Onesa AI uses onesa.ai on iOS and Android. The native app remains in apps/mobile.",
+        "Onesa AI uses eu.onesa.ai on iOS and Android. The native app remains in apps/mobile.",
         "Verify the bundle and package identifiers, sign-in callbacks, app links and signing profiles against the new identity before distribution.",
         "Earlier build and test receipts apply only to the revisions listed in the historical baseline. This record grants no store or deployment approval."
       ],

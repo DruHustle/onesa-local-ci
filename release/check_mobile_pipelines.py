@@ -18,7 +18,7 @@ PROJECTS = {
     "smart-farmer": ("smart-farmer-frontend/mobile", "expo", "eu.onesa.smartfarmer"),
     "smart-logistics": ("smart-logistics-frontend/mobile", "expo", "eu.onesa.logistics"),
     "smart-factory": ("smart-factory-frontend/mobile", "expo", "eu.onesa.factory"),
-    "onesa-ai-platform": ("onesa-ai-platform-frontend/apps/mobile", "expo", "onesa.ai"),
+    "onesa-ai-platform": ("onesa-ai-platform-frontend/apps/mobile", "expo", "eu.onesa.ai"),
 }
 SECRETS = {
     "android": {"ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64", "ANDROID_PLAY_UPLOAD_STORE_PASSWORD",

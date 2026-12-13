@@ -37,11 +37,11 @@ does not establish signed-device acceptance or store distribution readiness.
 | Smart Farmer | `smart-farmer-frontend/mobile` | `eu.onesa.smartfarmer` |
 | Smart Logistics | `smart-logistics-frontend/mobile` | `eu.onesa.logistics` |
 | Smart Factory | `smart-factory-frontend/mobile` | `eu.onesa.factory` |
-| Onesa AI | `onesa-ai-platform-frontend/apps/mobile` | `onesa.ai` |
+| Onesa AI | `onesa-ai-platform-frontend/apps/mobile` | `eu.onesa.ai` |
 
 Robot preserves its existing development-branch native operator app, managed Onesa
 sign-in, MFA, ownership, foreground supervision and independently verified Stop.
-Onesa AI uses `onesa.ai` on both mobile platforms. Both products
+Onesa AI uses `eu.onesa.ai` on both mobile platforms. Both products
 follow their dev → staging → main process. Web-only products, the retired
 consolidated repository, `portfolio` and `du-platform` are outside this mobile
 inventory. No wrapper or new app identity is invented for them.

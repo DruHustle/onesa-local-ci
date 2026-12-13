@@ -132,7 +132,7 @@ class MobilePipelineRegistry(unittest.TestCase):
 
     def test_onesa_ai_uses_its_approved_app_id_and_display_name(self):
         row = next(item for item in self.document["products"] if item["product"] == "onesa-ai-platform")
-        self.assertEqual(row["appId"], "onesa.ai")
+        self.assertEqual(row["appId"], "eu.onesa.ai")
         self.assertEqual(gate.verify_sources(self.document, self.source), [])
         for field in ("name", "ios", "android"):
             def renamed(repository, path, sha):
@@ -143,6 +143,11 @@ class MobilePipelineRegistry(unittest.TestCase):
             with self.subTest(field=field):
                 self.assertTrue(any("onesa-ai-platform" in error
                                     for error in gate.verify_sources(self.document, renamed)))
+
+    def test_onesa_ai_rejects_the_short_package_name(self):
+        row = next(item for item in self.document["products"] if item["product"] == "onesa-ai-platform")
+        row["appId"] = row["appId"].removeprefix("eu.")
+        self.assertTrue(any("onesa-ai-platform" in error for error in gate.validate(self.document)))
 
     def test_native_sources_are_verified_at_recorded_sha_without_credentials(self):
         self.assertEqual(gate.verify_sources(self.document, self.source), [])
