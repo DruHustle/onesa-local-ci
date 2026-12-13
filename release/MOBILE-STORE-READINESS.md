@@ -9,7 +9,7 @@
 | Smart Logistics | VERIFY native implementation | VERIFY native implementation | NOT TESTED / NO-GO |
 | Smart Factory | VERIFY native implementation | VERIFY native implementation | NOT TESTED / NO-GO |
 | Onesa Mobile | REQUIRED | REQUIRED | NOT TESTED / NO-GO; telecom pilot scope only |
-| Onesa AI Platform | VERIFY native implementation | VERIFY native implementation | NOT TESTED / NO-GO |
+| Onesa AI | VERIFY native implementation | VERIFY native implementation | NOT TESTED / NO-GO |
 | Onesa Drone | REQUIRED | REQUIRED | NOT TESTED / NO-GO; [iOS callback issue #99](https://github.com/DruHustle/onesa-drone/issues/99) |
 | Onesa Robot | VERIFY native implementation | VERIFY native implementation | NOT TESTED / NO-GO; physical control not authorized |
 

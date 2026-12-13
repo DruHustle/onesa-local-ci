@@ -8,7 +8,7 @@
 - Onesa Identity source defines independent product roles, UUID-bound registration and explicit return URLs; actual production Auth0 clients, MFA and token grant enforcement remain to be tested.
 - PasoFi source policy insists on verified signed payment events and provider reconciliation before provisioning; actual live payment/RADIUS authorization is not demonstrated.
 - The public `onesa-local-ci` repository forbids privileged self-hosted runners; [release matrix CI #17](https://github.com/DruHustle/onesa-local-ci/pull/17) passed and retained fail-closed NO-GO gates.
-- AI Platform [Work/Plugins PR #353](https://github.com/DruHustle/onesa-ai-platform/pull/353) added bounded allowlisted tools and source-level checks; no production unrestricted tool permissions were enabled by this effort.
+- Onesa AI [Work/Plugins PR #353](https://github.com/DruHustle/onesa-ai-platform/pull/353) added bounded allowlisted tools and source-level checks; no production unrestricted tool permissions were enabled by this effort.
 
 ## High-priority unresolved verification
 

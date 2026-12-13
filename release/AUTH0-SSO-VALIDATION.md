@@ -29,7 +29,7 @@
 | AUTH-013 | SSO Portal → Farmer | Real authorized web/native workflow required | NOT TESTED |
 | AUTH-014 | SSO Portal → Logistics | Real authorized web/native workflow required | NOT TESTED |
 | AUTH-015 | SSO Portal → Factory | Real authorized web/native workflow required | NOT TESTED |
-| AUTH-016 | SSO Portal → AI Platform | Real authorized web/native workflow required | NOT TESTED |
+| AUTH-016 | SSO Portal → Onesa AI | Real authorized web/native workflow required | NOT TESTED |
 | AUTH-017 | Internal Documents explicit access | Real authorized web/native workflow required | NOT TESTED |
 | AUTH-018 | Cross-product administrator isolation | Real authorized web/native workflow required | NOT TESTED |
 | AUTH-019 | iOS registration callback | Real authorized web/native workflow required | NOT TESTED |

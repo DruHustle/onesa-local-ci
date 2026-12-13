@@ -4,21 +4,24 @@ import argparse
 import base64
 import json
 from pathlib import Path
+import plistlib
 import re
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
+from xml.parsers.expat import ExpatError
 
 
 PROJECTS = {
-    "onesa-mobile": ("onesa-mobile-frontend/mobile", "expo", "eu.onesa.mobile.preview"),
-    "pasofi": ("pasofi-frontend/mobile", "capacitor", "com.onesa.pasofi"),
-    "onesa-drone": ("frontend/drone/mobile", "expo", "eu.onesa.drone"),
-    "onesa-robot": ("onesa-ai-robot-frontend/mobile", "expo", "eu.onesa.robot"),
-    "smart-farmer": ("smart-farmer-frontend/mobile", "expo", "eu.onesa.smartfarmer"),
-    "smart-logistics": ("smart-logistics-frontend/mobile", "expo", "eu.onesa.logistics"),
-    "smart-factory": ("smart-factory-frontend/mobile", "expo", "eu.onesa.factory"),
-    "onesa-ai-platform": ("onesa-ai-platform-frontend/apps/mobile", "expo", "eu.onesa.aiplatform"),
+    "onesa-mobile": ("onesa-mobile-frontend/mobile", "expo", "onesa.mobile"),
+    "pasofi": ("pasofi-frontend/mobile", "capacitor", "onesa.pasofi"),
+    "onesa-drone": ("frontend/drone/mobile", "expo", "onesa.drone"),
+    "onesa-robot": ("onesa-ai-robot-frontend/mobile", "expo", "onesa.robot"),
+    "smart-farmer": ("smart-farmer-frontend/mobile", "expo", "onesa.smartfarmer"),
+    "smart-logistics": ("smart-logistics-frontend/mobile", "expo", "onesa.logistics"),
+    "smart-factory": ("smart-factory-frontend/mobile", "expo", "onesa.factory"),
+    "onesa-ai-platform": ("onesa-ai-platform-frontend/apps/mobile", "expo", "onesa.ai"),
 }
 SECRETS = {
     "android": {"ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64", "ANDROID_PLAY_UPLOAD_STORE_PASSWORD",
@@ -173,9 +176,34 @@ def read_source(repository, path, commit):
         result = json.loads(raw)
         if result.get("type") != "file" or result.get("path") != path or result.get("encoding") != "base64":
             raise ValueError("Exact source file is unavailable")
-        return json.loads(base64.b64decode(result["content"]).decode("utf-8"))
+        text = base64.b64decode(result["content"]).decode("utf-8")
+        return json.loads(text) if path.endswith(".json") else text
     except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
         raise ValueError("Exact source could not be verified") from None
+
+
+def verify_pasofi(row, fetch):
+    """Check the installed identities without executing project code."""
+    def read(path):
+        return fetch(row["repository"], row["mobilePath"] + "/" + path, row["source"]["commit"])
+
+    app_id = row["appId"]
+    config = read("capacitor.config.ts")
+    gradle = read("android/app/build.gradle")
+    project = read("ios/App/App.xcodeproj/project.pbxproj")
+    info = plistlib.loads(read("ios/App/App/Info.plist").encode())
+    strings = ET.fromstring(read("android/app/src/main/res/values/strings.xml"))
+    bundles = re.findall(r"(?m)^\s*PRODUCT_BUNDLE_IDENTIFIER\s*=\s*([^;]+);", project)
+    if (re.findall(r"(?m)^\s*appId:\s*'([^']+)'", config) != [app_id]
+            or re.findall(r"(?m)^\s*appName:\s*'([^']+)'", config) != ["PasoFi"]
+            or re.findall(r'(?m)^\s*applicationId\s+"([^"]+)"', gradle) != [app_id]
+            or strings.findtext("string[@name='package_name']") != app_id
+            or any(strings.findtext(f"string[@name='{key}']") != "PasoFi"
+                   for key in ("app_name", "title_activity_main"))
+            or set(bundles) != {app_id}
+            or info["CFBundleIdentifier"] != "$(PRODUCT_BUNDLE_IDENTIFIER)"
+            or info["CFBundleDisplayName"] != "PasoFi"):
+        raise ValueError("PasoFi native project identity differs")
 
 
 def verify_sources(document, fetch=read_source):
@@ -194,11 +222,15 @@ def verify_sources(document, fetch=read_source):
             required = {"expo", "react-native"} if row["framework"] == "expo" else {"@capacitor/android", "@capacitor/ios"}
             if not isinstance(dependencies, dict) or not required <= set(dependencies):
                 raise ValueError("Native dependency source is missing")
-            if row["framework"] == "expo":
+            if name == "pasofi":
+                verify_pasofi(row, fetch)
+            elif row["framework"] == "expo":
                 app = fetch(repository, row["mobilePath"] + "/app.json", sha).get("expo", {})
+                if name == "onesa-ai-platform" and app.get("name") != "Onesa AI":
+                    raise ValueError("Onesa AI display name differs")
                 if app.get("ios", {}).get("bundleIdentifier") != row["appId"] or app.get("android", {}).get("package") != row["appId"]:
                     raise ValueError("Native platform identity differs")
-        except (ValueError, KeyError, TypeError, AttributeError):
+        except (ValueError, KeyError, TypeError, AttributeError, ET.ParseError, ExpatError, plistlib.InvalidFileException):
             errors.append(name + ": exact-source native project or release contract is missing or differs")
     return errors
 
