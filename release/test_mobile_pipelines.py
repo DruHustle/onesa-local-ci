@@ -3,6 +3,7 @@
 import copy
 import io
 import json
+import plistlib
 from pathlib import Path
 import unittest
 from contextlib import redirect_stdout
@@ -25,7 +26,7 @@ class MobilePipelineRegistry(unittest.TestCase):
             self.assertTrue(gate.validate(document))
 
     def test_source_and_existing_app_identity_are_exact(self):
-        for field, value in (("appId", "eu.onesa.new"), ("mobilePath", "../other"), ("repository", "elsewhere/product")):
+        for field, value in (("appId", "onesa.new"), ("mobilePath", "../other"), ("repository", "elsewhere/product")):
             document = copy.deepcopy(self.document)
             document["products"][0][field] = value
             self.assertTrue(gate.validate(document))
@@ -70,7 +71,7 @@ class MobilePipelineRegistry(unittest.TestCase):
         row = next(item for item in self.document["products"] if item["product"] == "pasofi")
         baseline = copy.deepcopy(row["reviewedSourceBaseline"])
         self.assertEqual(baseline["commit"], "bada3e6b5f13c2f3bb0e0aa17ef1d1cba2c8dce0")
-        self.assertEqual(row["source"]["baseBranch"], baseline["branch"])
+        row["source"]["baseBranch"] = baseline["branch"]
         self.assertEqual(gate.validate(self.document), [])
         row["reviewedSourceBaseline"] = None
         self.assertTrue(gate.validate(self.document))
@@ -127,12 +128,27 @@ class MobilePipelineRegistry(unittest.TestCase):
             return {field:row[field] for field in ("repository", "mobilePath", "framework", "appId", "generatedNative", "requiredChecks")}
         if path.endswith("package.json"):
             return {"dependencies": {key:"synthetic" for key in ("expo", "react-native", "@capacitor/android", "@capacitor/ios")}}
+        if row["product"] == "pasofi":
+            if path.endswith("capacitor.config.ts"):
+                return "appId: 'onesa.pasofi',\nappName: 'PasoFi',"
+            if path.endswith("build.gradle"):
+                return 'applicationId "onesa.pasofi"'
+            if path.endswith("project.pbxproj"):
+                return "PRODUCT_BUNDLE_IDENTIFIER = onesa.pasofi;\n" * 2
+            if path.endswith("Info.plist"):
+                return plistlib.dumps({"CFBundleDisplayName": "PasoFi",
+                                       "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)"}).decode()
+            if path.endswith("strings.xml"):
+                return ('<resources><string name="app_name">PasoFi</string>'
+                        '<string name="title_activity_main">PasoFi</string>'
+                        '<string name="package_name">onesa.pasofi</string></resources>')
+            self.fail("Unexpected PasoFi file " + path)
         return {"expo": {"name": "Onesa AI" if row["product"] == "onesa-ai-platform" else "Other",
                          "ios": {"bundleIdentifier":row["appId"]}, "android": {"package":row["appId"]}}}
 
     def test_onesa_ai_uses_its_approved_app_id_and_display_name(self):
         row = next(item for item in self.document["products"] if item["product"] == "onesa-ai-platform")
-        self.assertEqual(row["appId"], "eu.onesa.ai")
+        self.assertEqual(row["appId"], "onesa.ai")
         self.assertEqual(gate.verify_sources(self.document, self.source), [])
         for field in ("name", "ios", "android"):
             def renamed(repository, path, sha):
@@ -144,10 +160,75 @@ class MobilePipelineRegistry(unittest.TestCase):
                 self.assertTrue(any("onesa-ai-platform" in error
                                     for error in gate.verify_sources(self.document, renamed)))
 
-    def test_onesa_ai_rejects_the_short_package_name(self):
-        row = next(item for item in self.document["products"] if item["product"] == "onesa-ai-platform")
-        row["appId"] = row["appId"].removeprefix("eu.")
-        self.assertTrue(any("onesa-ai-platform" in error for error in gate.validate(self.document)))
+    def test_mobile_ids_are_product_specific(self):
+        expected = {
+            "onesa-mobile": "onesa.mobile", "pasofi": "onesa.pasofi",
+            "onesa-drone": "onesa.drone", "onesa-robot": "onesa.robot",
+            "smart-farmer": "onesa.smartfarmer", "smart-logistics": "onesa.logistics",
+            "smart-factory": "onesa.factory", "onesa-ai-platform": "onesa.ai",
+        }
+        self.assertEqual({row["product"]: row["appId"] for row in self.document["products"]}, expected)
+        for product, identifier in expected.items():
+            with self.subTest(product=product):
+                doc = copy.deepcopy(self.document)
+                row = next(item for item in doc["products"] if item["product"] == product)
+                row["appId"] = ("com." if product == "pasofi" else "eu.") + identifier
+                self.assertTrue(any(product in error for error in gate.validate(doc)))
+
+    def test_each_native_platform_must_match_its_own_registry_id(self):
+        for item in self.document["products"]:
+            if item["framework"] != "expo":
+                continue
+            for platform, key in (("ios", "bundleIdentifier"), ("android", "package")):
+                def stale_id(repository, path, sha):
+                    value = self.source(repository, path, sha)
+                    if repository == item["repository"] and path.endswith("/app.json"):
+                        value["expo"][platform][key] = "eu." + item["appId"]
+                    return value
+                with self.subTest(product=item["product"], platform=platform):
+                    errors = gate.verify_sources(self.document, stale_id)
+                    self.assertEqual(len(errors), 1)
+                    self.assertTrue(errors[0].startswith(item["product"] + ":"))
+
+    def test_new_package_inventory_carries_no_previous_app_or_group_bindings(self):
+        for row in self.document["products"]:
+            with self.subTest(product=row["product"]):
+                self.assertIsNone(row["storeBindings"]["appStoreConnectAppId"])
+                self.assertIsNone(row["storeBindings"]["internalGroupId"])
+                for key in ("APP_STORE_CONNECT_APP_ID", "APP_STORE_CONNECT_INTERNAL_GROUP_ID"):
+                    self.assertIn(key, row["platforms"]["ios"]["missingInputNames"])
+
+    def test_pasofi_checks_the_native_projects_and_launcher_labels(self):
+        for path, old, replacement in (
+            ("capacitor.config.ts", "onesa.pasofi", "other.product"),
+            ("capacitor.config.ts", "PasoFi", "Other"),
+            ("project.pbxproj", "onesa.pasofi", "other.product"),
+            ("build.gradle", "onesa.pasofi", "other.product"),
+            ("Info.plist", "$(PRODUCT_BUNDLE_IDENTIFIER)", "other.product"),
+            ("Info.plist", "PasoFi", "Other"),
+            ("strings.xml", "onesa.pasofi", "other.product"),
+            ("strings.xml", "PasoFi", "Other"),
+        ):
+            def mismatch(repository, filename, sha):
+                doc = self.source(repository, filename, sha)
+                if repository == "DruHustle/pasofi" and filename.endswith(path):
+                    return doc.replace(old, replacement, 1)
+                return doc
+            with self.subTest(path=path, field=old):
+                errors = gate.verify_sources(self.document, mismatch)
+                self.assertEqual(len(errors), 1)
+                self.assertTrue(errors[0].startswith("pasofi:"))
+
+    def test_invalid_pasofi_metadata_is_reported_as_a_failed_source_check(self):
+        for suffix in ("Info.plist", "strings.xml"):
+            def damaged(repository, filename, sha):
+                if repository == "DruHustle/pasofi" and filename.endswith(suffix):
+                    return "<truncated"
+                return self.source(repository, filename, sha)
+            with self.subTest(suffix=suffix):
+                errors = gate.verify_sources(self.document, damaged)
+                self.assertEqual(len(errors), 1)
+                self.assertTrue(errors[0].startswith("pasofi:"))
 
     def test_native_sources_are_verified_at_recorded_sha_without_credentials(self):
         self.assertEqual(gate.verify_sources(self.document, self.source), [])

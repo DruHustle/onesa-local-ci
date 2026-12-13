@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-13T00:50:41Z",
-  "purpose": "Onesa AI source refreshed on 13 December 2026. Other source records and environment observations are from 28 November 2026. Distribution remains blocked.",
+  "observedAt": "2026-12-13T01:04:28Z",
+  "purpose": "Eight replacement app identifiers. Store and signing inputs require new verification. All internal releases remain blocked.",
   "products": [
     {
       "product": "onesa-mobile",
       "repository": "DruHustle/onesa-mobile",
       "mobilePath": "onesa-mobile-frontend/mobile",
       "framework": "expo",
-      "appId": "eu.onesa.mobile.preview",
+      "appId": "onesa.mobile",
       "generatedNative": false,
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "d52e7321b12040f9f75a1ff48e32674a67784c30",
-        "reviewUrl": "https://github.com/DruHustle/onesa-mobile/pull/50",
+        "commit": "c438f22bd7d507a5466d3111cdf6b38b43306b6f",
+        "reviewUrl": "https://github.com/DruHustle/onesa-mobile/pull/74",
         "baseBranch": "main"
       },
       "requiredChecks": [
@@ -59,7 +59,7 @@
             "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Pass every required product and native check at this exact main commit before an internal release",
             "Verify the exact signed candidate and its installed-device acceptance",
-            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Verify the upload certificate, keystore and publishing access for this package",
             "Confirm internal-track processing for the exact package, version and build"
           ]
         },
@@ -81,16 +81,14 @@
             "Pass every required product and native check at this exact main commit before an internal release",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Complete the account owner's Apple API access/agreement step",
-            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
-            "Verify the existing app/internal group and provider processing for the exact candidate build"
+            "Verify the distribution certificate, matching profile and scoped App Store Connect access",
+            "Verify the app record and internal group match the new bundle identifier"
           ]
         }
       },
       "qualificationNotes": [
-        "The baseline pipeline was normally merged in PR 49. PR 50 preserves that main source and adds fresh Play Console observation plus the product-specific complete CocoaPods privacy guard.",
-        "All 56 credential-free helper tests, release contract and 17 inline shell syntax checks passed; the reviewed four-package/19-input aggregation replay passed and independent agent review found no remaining blocker.",
-        "Published tree c4abd389beb41c68a5dff3ad5f076c4036bcdba3 exactly matches the reviewed local tree. Current-head hosted checks remain required; no app, native or dependency source changed and no signing/store upload occurred.",
-        "Preserves the existing preview package identity eu.onesa.mobile.preview and its product-owned native client."
+        "Confirm the replacement identifiers, sign-in callbacks, app links and signing material for this revision before distribution.",
+        "Earlier receipts and environment snapshots apply to the previous identifiers. Store bindings for this package remain unverified."
       ],
       "integratedPipeline": {
         "commit": "3af6eada905f3def44f7ed9b8f35426f155ac7c6",
@@ -104,21 +102,23 @@
       "repository": "DruHustle/pasofi",
       "mobilePath": "pasofi-frontend/mobile",
       "framework": "capacitor",
-      "appId": "com.onesa.pasofi",
+      "appId": "onesa.pasofi",
       "generatedNative": false,
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "c5b574ac7c2c74025c826d40c2b61caf77e126f5",
-        "reviewUrl": "https://github.com/DruHustle/pasofi/pull/222",
-        "baseBranch": "fix/bundle-payment-e2e-20261128"
+        "commit": "8e363b436dcc5d586a6a980cd4978caf0dfeb5fd",
+        "reviewUrl": "https://github.com/DruHustle/pasofi/pull/333",
+        "baseBranch": "main"
       },
       "requiredChecks": [
         "verify",
         "Verify Mac deployment launcher",
         "Android debug APK (API unconfigured)",
         "iOS unsigned Release simulator app (API unconfigured)",
-        "preview"
+        "preview",
+        "Verify Android release packaging",
+        "verify-configured-ios / installed-ios-account"
       ],
       "environment": {
         "name": "mobile-internal",
@@ -130,16 +130,13 @@
           "ANDROID_PLAY_UPLOAD_STORE_PASSWORD"
         ],
         "configuredVariableNames": [
-          "ANDROID_PLAY_UPLOAD_CERT_SHA256",
-          "APPLE_TEAM_ID",
-          "APP_STORE_CONNECT_APP_ID",
-          "APP_STORE_CONNECT_INTERNAL_GROUP_ID"
+          "APPLE_TEAM_ID"
         ]
       },
       "storeBindings": {
         "appleTeamId": "YSD6XK5CLU",
-        "appStoreConnectAppId": "6840019764",
-        "internalGroupId": "e4c2467d-e099-4407-bfe2-1766e0b6219e"
+        "appStoreConnectAppId": null,
+        "internalGroupId": null
       },
       "platforms": {
         "android": {
@@ -147,6 +144,7 @@
           "decision": "BLOCKED",
           "missingInputNames": [
             "ANDROID_PLAY_UPLOAD_ALIAS",
+            "ANDROID_PLAY_UPLOAD_CERT_SHA256",
             "ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64",
             "ANDROID_PLAY_UPLOAD_KEY_PASSWORD",
             "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
@@ -155,7 +153,7 @@
             "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
-            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Verify the upload certificate, keystore and publishing access for this package",
             "Confirm internal-track processing for the exact package, version and build"
           ]
         },
@@ -167,6 +165,8 @@
             "APPLE_DISTRIBUTION_P12_BASE64",
             "APPLE_DISTRIBUTION_P12_PASSWORD",
             "APPLE_PROVISIONING_PROFILE_BASE64",
+            "APP_STORE_CONNECT_APP_ID",
+            "APP_STORE_CONNECT_INTERNAL_GROUP_ID",
             "APP_STORE_CONNECT_ISSUER_ID",
             "APP_STORE_CONNECT_KEY_ID",
             "APP_STORE_CONNECT_PRIVATE_KEY"
@@ -175,17 +175,16 @@
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Complete the account owner's Apple API access/agreement step",
-            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
-            "Verify the existing app/internal group and provider processing for the exact candidate build",
+            "Verify the distribution certificate, matching profile and scoped App Store Connect access",
+            "Verify the app record and internal group match the new bundle identifier",
             "Optional Apple Pay signing remains disabled until the matching merchant-authorized profile is supplied; payment processing configuration and eligible signed-device wallet acceptance are still required."
           ]
         }
       },
       "qualificationNotes": [
-        "Stacked PR 222 contains the reviewed Play guard and optional merchant-bound iOS signing selection. All 46 helper tests, release contract and 17 inline shell blocks passed locally; the previous Play correction also passed eight actual shell gate cases.",
-        "An empty PASOFI_APPLE_PAY_MERCHANT_ID keeps the checked-in card-only default. Only the registered merchant.com.onesa.pasofi with team YSD6XK5CLU can select the existing Apple Pay entitlement; profile, frozen context, receipt, exported Info and actual signed merchant/domain binding are checked.",
-        "The Apple Pay change touches four release/helper/test/docs files only; no native, backend or product configuration changed. No Xcode signing, certificate creation, provider activation or new payment transaction was performed.",
-        "PR 220 retains the separately qualified application/Oracle package B baseline. The updated PR 222 requires its own exact-source checks and has not changed that baseline branch or deployment."
+        "Confirm the replacement identifiers, sign-in callbacks, app links and signing material for this revision before distribution.",
+        "Earlier receipts and environment snapshots apply to the previous identifiers. Store bindings for this package remain unverified.",
+        "Existing beta build 14 belongs to the previous registration. Confirm fresh installation, deep links, account handoff, Apple Pay and Google Pay separately."
       ],
       "integratedPipeline": null,
       "reviewedSourceBaseline": {
@@ -203,13 +202,13 @@
       "repository": "DruHustle/onesa-drone",
       "mobilePath": "frontend/drone/mobile",
       "framework": "expo",
-      "appId": "eu.onesa.drone",
+      "appId": "onesa.drone",
       "generatedNative": true,
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "19387a436a66d4ef54aa7b399fa8ab977a267c6a",
-        "reviewUrl": "https://github.com/DruHustle/onesa-drone/pull/114",
+        "commit": "537b70c3ccd05ae58b59a70a1c3c606e511bcc8d",
+        "reviewUrl": "https://github.com/DruHustle/onesa-drone/pull/136",
         "baseBranch": "dev"
       },
       "requiredChecks": [
@@ -252,7 +251,7 @@
             "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
-            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Verify the upload certificate, keystore and publishing access for this package",
             "Confirm internal-track processing for the exact package, version and build"
           ]
         },
@@ -274,15 +273,14 @@
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Complete the account owner's Apple API access/agreement step",
-            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
-            "Verify the existing app/internal group and provider processing for the exact candidate build"
+            "Verify the distribution certificate, matching profile and scoped App Store Connect access",
+            "Verify the app record and internal group match the new bundle identifier"
           ]
         }
       },
       "qualificationNotes": [
-        "The reviewed Play Console and first-attempt guards pass 36 credential-free helper tests; no signing or provider upload occurred.",
-        "Preserves the existing dev native project, managed identity and simulation restrictions. The compatible Expo 58.1.0 update and exact bundled-template pin preserve app IDs and callback/account scope.",
-        "The compatible native patch passed 29 mobile tests and both exports. Current exact-source hosted product/native qualification and dev-to-staging-to-main promotion remain required."
+        "Confirm the replacement identifiers, sign-in callbacks, app links and signing material for this revision before distribution.",
+        "Earlier receipts and environment snapshots apply to the previous identifiers. Store bindings for this package remain unverified."
       ],
       "integratedPipeline": null,
       "reviewedSourceBaseline": null
@@ -292,13 +290,13 @@
       "repository": "DruHustle/onesa-robot",
       "mobilePath": "onesa-ai-robot-frontend/mobile",
       "framework": "expo",
-      "appId": "eu.onesa.robot",
+      "appId": "onesa.robot",
       "generatedNative": true,
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "232487fa29dd49ab872b86981d95185e71086326",
-        "reviewUrl": "https://github.com/DruHustle/onesa-robot/pull/251",
+        "commit": "ede38a15fbada9bc5841c1a0b09c13e14579a900",
+        "reviewUrl": "https://github.com/DruHustle/onesa-robot/pull/288",
         "baseBranch": "dev"
       },
       "requiredChecks": [
@@ -347,7 +345,7 @@
             "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
-            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Verify the upload certificate, keystore and publishing access for this package",
             "Confirm internal-track processing for the exact package, version and build"
           ]
         },
@@ -369,16 +367,14 @@
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Complete the account owner's Apple API access/agreement step",
-            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
-            "Verify the existing app/internal group and provider processing for the exact candidate build"
+            "Verify the distribution certificate, matching profile and scoped App Store Connect access",
+            "Verify the app record and internal group match the new bundle identifier"
           ]
         }
       },
       "qualificationNotes": [
-        "PR 251 was normally merged to dev after fresh head/check/review verification, without bypass. Actual dev branch protection was disabled; this is not a claim of enforced protection.",
-        "Preserves the fuller existing dev native operator app, managed identity, MFA, ownership, supervision and independently checked Stop; no backend/auth/controller change or physical movement occurred.",
-        "Local verification passed 34 native tests, both native generations/exports, 93 web cases and 445 backend cases; the one mandatory Unix-socket EPERM environment failure subsequently passed on hosted CI.",
-        "Both observed Ubuntu mirror hosts were narrowly allowed, with 24 focused tests. The Play guard passed all 36 helper tests. Dev merge runs credential-free checks; store release still requires current main dispatch."
+        "Confirm the replacement identifiers, sign-in callbacks, app links and signing material for this revision before distribution.",
+        "Earlier receipts and environment snapshots apply to the previous identifiers. Store bindings for this package remain unverified."
       ],
       "integratedPipeline": {
         "commit": "232487fa29dd49ab872b86981d95185e71086326",
@@ -400,14 +396,14 @@
       "repository": "DruHustle/smart-farmer",
       "mobilePath": "smart-farmer-frontend/mobile",
       "framework": "expo",
-      "appId": "eu.onesa.smartfarmer",
+      "appId": "onesa.smartfarmer",
       "generatedNative": false,
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "c51eb675b93c6705548fc708eaf5576301d3fe5b",
-        "reviewUrl": "https://github.com/DruHustle/smart-farmer/pull/91",
-        "baseBranch": "integrate/all-farmer-prs-20261128"
+        "commit": "3531c71e1e205dcb3ce1cab3775c53cd9e084ebb",
+        "reviewUrl": "https://github.com/DruHustle/smart-farmer/pull/127",
+        "baseBranch": "main"
       },
       "requiredChecks": [
         "workflows",
@@ -432,15 +428,13 @@
           "ANDROID_PLAY_UPLOAD_STORE_PASSWORD"
         ],
         "configuredVariableNames": [
-          "APPLE_TEAM_ID",
-          "APP_STORE_CONNECT_APP_ID",
-          "APP_STORE_CONNECT_INTERNAL_GROUP_ID"
+          "APPLE_TEAM_ID"
         ]
       },
       "storeBindings": {
         "appleTeamId": "YSD6XK5CLU",
-        "appStoreConnectAppId": "6840323431",
-        "internalGroupId": "1e702440-4faa-4efc-98b1-50be7956056f"
+        "appStoreConnectAppId": null,
+        "internalGroupId": null
       },
       "platforms": {
         "android": {
@@ -457,7 +451,7 @@
             "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
-            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Verify the upload certificate, keystore and publishing access for this package",
             "Confirm internal-track processing for the exact package, version and build"
           ]
         },
@@ -469,6 +463,8 @@
             "APPLE_DISTRIBUTION_P12_BASE64",
             "APPLE_DISTRIBUTION_P12_PASSWORD",
             "APPLE_PROVISIONING_PROFILE_BASE64",
+            "APP_STORE_CONNECT_APP_ID",
+            "APP_STORE_CONNECT_INTERNAL_GROUP_ID",
             "APP_STORE_CONNECT_ISSUER_ID",
             "APP_STORE_CONNECT_KEY_ID",
             "APP_STORE_CONNECT_PRIVATE_KEY"
@@ -477,20 +473,14 @@
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Complete the account owner's Apple API access/agreement step",
-            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
-            "Verify the existing app/internal group and provider processing for the exact candidate build"
+            "Verify the distribution certificate, matching profile and scoped App Store Connect access",
+            "Verify the app record and internal group match the new bundle identifier"
           ]
         }
       },
       "qualificationNotes": [
-        "Stacked PR 91 corrects complete locked CocoaPods privacy aggregation and input custody without changing app/native/dependency source. It preserves the separately reviewed PR 89 integration baseline.",
-        "All 50 credential-free helper tests and resource-custody regressions passed. Published tree 763d8b74eba7cf7822d2dff3e5db28217d18f9e8 matches the reviewed local source.",
-        "The actual post-pods assertion is included in the existing unsigned archive job; the current exact-head native qualification remains pending. The parent integration has an observed iOS invoice failure; neither source has a complete accepted native matrix.",
-        "Existing Apple app/internal group records are verified. Signing, provider processing and installed-device acceptance remain separate.",
-        "The already existing ios (invoice) check is now explicitly required by the distribution contract; manual exact-main native qualification must include that suite.",
-        "Observed parent iOS invoice failure: https://github.com/DruHustle/smart-farmer/actions/runs/46166133787/job/141043947896 . Diagnosis is separate; no failing gate is skipped or relabelled successful.",
-        "Separate invoice-driver branch fix/ios-invoice-visible-navigation-20261128 is published at 47d9b0729abd7e8a4833c6cc0b403c34fa0dfb6e, tree 485b4f4d365ef65a94f5e8566b816e2380dfe124, above parent 08194e2: https://github.com/DruHustle/smart-farmer/compare/integrate/all-farmer-prs-20261128...fix/ios-invoice-visible-navigation-20261128 . It is not integrated and has no executed invoice pass.",
-        "The reviewed driver correction keeps full visibility and actual taps, with a manual-only invoice selector that rejects the Onesa diagnostic conflict before native jobs. All 73 local Python harness tests passed and independent review found no remaining blocker; targeted native qualification and the complete PR91 six-suite gate remain required."
+        "Confirm the replacement identifiers, sign-in callbacks, app links and signing material for this revision before distribution.",
+        "Earlier receipts and environment snapshots apply to the previous identifiers. Store bindings for this package remain unverified."
       ],
       "integratedPipeline": null,
       "reviewedSourceBaseline": {
@@ -508,13 +498,13 @@
       "repository": "DruHustle/smart-logistics",
       "mobilePath": "smart-logistics-frontend/mobile",
       "framework": "expo",
-      "appId": "eu.onesa.logistics",
+      "appId": "onesa.logistics",
       "generatedNative": true,
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "bfe00e8118b19f7689bf2bf585e0820f461640ec",
-        "reviewUrl": "https://github.com/DruHustle/smart-logistics/pull/66",
+        "commit": "e67b6377d24dbd626b44f5472da769499ebcfb01",
+        "reviewUrl": "https://github.com/DruHustle/smart-logistics/pull/79",
         "baseBranch": "main"
       },
       "requiredChecks": [
@@ -560,7 +550,7 @@
             "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Pass every required product and native check at this exact main commit before an internal release",
             "Verify the exact signed candidate and its installed-device acceptance",
-            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Verify the upload certificate, keystore and publishing access for this package",
             "Confirm internal-track processing for the exact package, version and build"
           ]
         },
@@ -582,15 +572,14 @@
             "Pass every required product and native check at this exact main commit before an internal release",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Complete the account owner's Apple API access/agreement step",
-            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
-            "Verify the existing app/internal group and provider processing for the exact candidate build"
+            "Verify the distribution certificate, matching profile and scoped App Store Connect access",
+            "Verify the app record and internal group match the new bundle identifier"
           ]
         }
       },
       "qualificationNotes": [
-        "The baseline pipeline and its Play guard follow-up were both normally merged after their applicable checks passed. Protected main enforcement was used without override; current merged tree b86b5803ca6e1a9bb7431711f86618d0aeb0978d matches the reviewed follow-up.",
-        "The Play guard passed all 36 helper tests, release contract and workflow checks. No app/native/runtime source changed and no signed store release was dispatched.",
-        "Earlier main native qualification is retained under its original source. The final main source still needs the existing exact-source distribution gates and missing signing inputs."
+        "Confirm the replacement identifiers, sign-in callbacks, app links and signing material for this revision before distribution.",
+        "Earlier receipts and environment snapshots apply to the previous identifiers. Store bindings for this package remain unverified."
       ],
       "integratedPipeline": {
         "commit": "bfe00e8118b19f7689bf2bf585e0820f461640ec",
@@ -612,13 +601,13 @@
       "repository": "DruHustle/smart-factory",
       "mobilePath": "smart-factory-frontend/mobile",
       "framework": "expo",
-      "appId": "eu.onesa.factory",
+      "appId": "onesa.factory",
       "generatedNative": true,
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "93bbeb9cfafb22e97dda926e387485bda59c9d34",
-        "reviewUrl": "https://github.com/DruHustle/smart-factory/pull/48",
+        "commit": "803f0b9b7fc840b6f1ed207c4f94f151d048c975",
+        "reviewUrl": "https://github.com/DruHustle/smart-factory/pull/64",
         "baseBranch": "main"
       },
       "requiredChecks": [
@@ -687,7 +676,7 @@
             "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
-            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Verify the upload certificate, keystore and publishing access for this package",
             "Confirm internal-track processing for the exact package, version and build"
           ]
         },
@@ -709,15 +698,14 @@
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Complete the account owner's Apple API access/agreement step",
-            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
-            "Verify the existing app/internal group and provider processing for the exact candidate build"
+            "Verify the distribution certificate, matching profile and scoped App Store Connect access",
+            "Verify the app record and internal group match the new bundle identifier"
           ]
         }
       },
       "qualificationNotes": [
-        "PR 48 was normally merged to protected main after all 31 applicable checks passed, without override. Only 12 CI/helper/docs files changed; product runtime and native source are preserved.",
-        "The reviewed Play guard passed all 36 credential-free helper tests. The exact observed Ubuntu mirror-host corrections passed all 23 focused dependency fixtures and the reported consolidation check.",
-        "Current main still requires its exact-source distribution gates and missing signing inputs; no store release was dispatched. Repository main Git deployment is disabled and frontend cutover remains manual-only."
+        "Confirm the replacement identifiers, sign-in callbacks, app links and signing material for this revision before distribution.",
+        "Earlier receipts and environment snapshots apply to the previous identifiers. Store bindings for this package remain unverified."
       ],
       "integratedPipeline": {
         "commit": "93bbeb9cfafb22e97dda926e387485bda59c9d34",
@@ -739,14 +727,14 @@
       "repository": "DruHustle/onesa-ai-platform",
       "mobilePath": "onesa-ai-platform-frontend/apps/mobile",
       "framework": "expo",
-      "appId": "eu.onesa.ai",
+      "appId": "onesa.ai",
       "generatedNative": true,
       "workflow": ".github/workflows/mobile-internal-release.yml",
       "config": ".github/mobile-release.json",
       "source": {
-        "commit": "7d0ff046c810e1ca830178257950af6c2d748daa",
-        "baseBranch": "dev",
-        "reviewUrl": "https://github.com/DruHustle/onesa-ai-platform/pull/414"
+        "commit": "167d1b08168fb4f166916572840d00e2db8173d1",
+        "reviewUrl": "https://github.com/DruHustle/onesa-ai-platform/pull/414",
+        "baseBranch": "dev"
       },
       "requiredChecks": [
         "backend",
@@ -798,7 +786,7 @@
             "Make a fresh app-specific Play Console observation with no unrelated ready-for-review changes or concurrent writers, and use a first-attempt dispatch",
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
-            "Provide the existing matching upload keystore, alias, key password and scoped Google Play service-account access",
+            "Verify the upload certificate, keystore and publishing access for this package",
             "Confirm internal-track processing for the exact package, version and build"
           ]
         },
@@ -820,15 +808,14 @@
             "Complete normal source integration and pass the required checks at the exact final main commit",
             "Verify the exact signed candidate and its installed-device acceptance",
             "Complete the account owner's Apple API access/agreement step",
-            "Provide the existing distribution certificate, matching profile and scoped App Store Connect API key",
-            "Verify the existing app/internal group and provider processing for the exact candidate build"
+            "Verify the distribution certificate, matching profile and scoped App Store Connect access",
+            "Verify the app record and internal group match the new bundle identifier"
           ]
         }
       },
       "qualificationNotes": [
-        "Onesa AI uses eu.onesa.ai on iOS and Android. The native app remains in apps/mobile.",
-        "Verify the bundle and package identifiers, sign-in callbacks, app links and signing profiles against the new identity before distribution.",
-        "Earlier build and test receipts apply only to the revisions listed in the historical baseline. This record grants no store or deployment approval."
+        "Confirm the replacement identifiers, sign-in callbacks, app links and signing material for this revision before distribution.",
+        "Earlier receipts and environment snapshots apply to the previous identifiers. Store bindings for this package remain unverified."
       ],
       "integratedPipeline": null,
       "reviewedSourceBaseline": {
